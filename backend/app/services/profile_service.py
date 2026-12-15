@@ -1,6 +1,7 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.security import hash_password
 from app.models import AdvisorAssignment, Company, User
 from app.schemas import (
     AdvisorAssignmentCreate,
@@ -15,7 +16,12 @@ def create_user(db: Session, data: UserCreate) -> User:
     if existing:
         raise ValueError("Já existe um usuário com este e-mail.")
 
-    user = User(**data.model_dump())
+    user = User(
+        name=data.name,
+        email=data.email,
+        role=data.role,
+        password_hash=hash_password(data.password.get_secret_value()),
+    )
     db.add(user)
     db.commit()
     db.refresh(user)
@@ -76,6 +82,6 @@ def update_assignment_status(
         raise LookupError("O vínculo não foi encontrado.")
 
     assignment.status = data.status
-    db.commit()     
+    db.commit()
     db.refresh(assignment)
     return assignment
