@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191c">
+  <title>Prumo — Dashboard financeiro</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand-lockup" href="/" aria-label="Prumo — Do MEI ao patrimônio">
+      <svg
+        class="brand-icon"
+        viewBox="0 0 44 58"
+        role="img"
+        aria-label="Prumo"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle cx="22" cy="8" r="6" fill="none" stroke="#00b894" stroke-width="3"/>
+        <path d="M22 14v17" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+        <path d="M14 30h16v8L22 54 14 38z" fill="#257de0"/>
+        <path d="M8 56h28" stroke="#00b894" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+
+      <span class="brand-copy">
+        <strong class="brand-name">Prumo</strong>
+        <span class="brand-tagline">Do MEI ao patrimônio</span>
+      </span>
+    </a>
+
+    <span class="demo-tag"><i></i> Demonstração de portfólio</span>
+  </header>
+
+  <main>
+    <section id="loginPanel" class="login-card">
+      <p class="eyebrow">SEU ESPAÇO FINANCEIRO</p>
+      <h1>Entre na sua conta</h1>
+      <p class="muted">Use um usuário de demonstração cadastrado no sistema.</p>
+
+      <form id="loginForm">
+        <label for="email">E-mail</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          placeholder="voce@exemplo.test"
+        >
+
+        <label for="password">Senha</label>
+        <input id="password" name="password" type="password" required>
+
+        <button type="submit">Entrar</button>
+        <p id="loginError" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="dashboardPanel" hidden>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">VISÃO GERAL</p>
+          <h1>Dashboard financeiro</h1>
+          <p class="muted">
+            Acompanhe os lançamentos das empresas às quais seu perfil tem acesso.
+          </p>
+        </div>
+        <button id="logoutButton" class="secondary" type="button">Sair</button>
+      </div>
+
+      <form id="periodForm" class="period-form">
+        <label for="period">Período</label>
+        <input id="period" name="period" type="month" required>
+        <button type="submit">Atualizar</button>
+      </form>
+
+      <p id="dashboardError" class="error" role="alert"></p>
+
+      <div class="metrics">
+        <article class="metric">
+          <span>Faturamento registrado</span>
+          <strong id="revenue">—</strong>
+          <small>Todas as receitas lançadas no período</small>
+        </article>
+
+        <article class="metric">
+          <span>Entradas recebidas</span>
+          <strong id="received">—</strong>
+          <small>Receitas marcadas como recebidas</small>
+        </article>
+
+        <article class="metric">
+          <span>Saídas pagas</span>
+          <strong id="expenses">—</strong>
+          <small>Despesas marcadas como pagas</small>
+        </article>
+
+        <article class="metric highlight">
+          <span>Fluxo de caixa</span>
+          <strong id="cashFlow">—</strong>
+          <small>Entradas recebidas menos saídas pagas</small>
+        </article>
+      </div>
+
+      <article class="panel">
+        <h2>Valores pendentes</h2>
+        <div class="pending-grid">
+          <p>A receber <strong id="incomePending">—</strong></p>
+          <p>A pagar <strong id="expensePending">—</strong></p>
+        </div>
+      </article>
+
+      <article class="notice">
+        <strong id="periodLabel">Período</strong>
+        <p id="explanation"></p>
+        <small id="entriesCount"></small>
+      </article>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
