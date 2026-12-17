@@ -4,6 +4,11 @@ from app.schemas.advisor_assignment import (
     AdvisorAssignmentStatusUpdate,
 )
 from app.schemas.auth import LoginRequest, TokenResponse
+from app.schemas.budget import (
+    BudgetComparisonRead,
+    BudgetCreate,
+    BudgetRead,
+)
 from app.schemas.company import CompanyCreate, CompanyRead
 from app.schemas.dashboard import DashboardRead
 from app.schemas.entry import EntryCreate, EntryRead
@@ -13,6 +18,9 @@ __all__ = [
     "AdvisorAssignmentCreate",
     "AdvisorAssignmentRead",
     "AdvisorAssignmentStatusUpdate",
+    "BudgetComparisonRead",
+    "BudgetCreate",
+    "BudgetRead",
     "CompanyCreate",
     "CompanyRead",
     "DashboardRead",

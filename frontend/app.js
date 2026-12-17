@@ -67,10 +67,26 @@ async function loadDashboard() {
   document.querySelector("#incomePending").textContent = money(data.income_pending);
   document.querySelector("#expensePending").textContent = money(data.expenses_pending);
   document.querySelector("#periodLabel").textContent =
-    `Período: ${data.start_date} a ${data.end_date}`;
+    `${data.start_date} a ${data.end_date}`;
   document.querySelector("#explanation").textContent = data.explanation;
   document.querySelector("#entriesCount").textContent =
     `Lançamentos considerados: ${data.entries_count}`;
+
+  document.querySelector("#incomeBarValue").textContent =
+    money(data.income_received);
+  document.querySelector("#expenseBarValue").textContent =
+    money(data.expenses_paid);
+
+  const maxAmount = Math.max(
+    Number(data.income_received),
+    Number(data.expenses_paid),
+    1
+  );
+
+  document.querySelector("#incomeBar").style.width =
+    `${(Number(data.income_received) / maxAmount) * 100}%`;
+  document.querySelector("#expenseBar").style.width =
+    `${(Number(data.expenses_paid) / maxAmount) * 100}%`;
 }
 
 loginForm.addEventListener("submit", async event => {
@@ -78,6 +94,7 @@ loginForm.addEventListener("submit", async event => {
   showError("#loginError");
 
   const form = new FormData(loginForm);
+
   try {
     const result = await request("/auth/login", {
       method: "POST",
@@ -97,6 +114,7 @@ loginForm.addEventListener("submit", async event => {
 
 periodForm.addEventListener("submit", async event => {
   event.preventDefault();
+
   try {
     await loadDashboard();
   } catch (error) {
@@ -115,4 +133,6 @@ document.querySelector("#period").value = currentPeriod();
 if (sessionStorage.getItem(tokenKey)) {
   showDashboard();
   loadDashboard().catch(error => showError("#dashboardError", error.message));
+} else {
+  showLogin();
 }

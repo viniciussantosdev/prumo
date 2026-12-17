@@ -3,120 +3,211 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17191c">
+  <meta name="theme-color" content="#151719">
   <title>Prumo — Dashboard financeiro</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand-lockup" href="/" aria-label="Prumo — Do MEI ao patrimônio">
-      <svg
-        class="brand-icon"
-        viewBox="0 0 44 58"
-        role="img"
-        aria-label="Prumo"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <circle cx="22" cy="8" r="6" fill="none" stroke="#00b894" stroke-width="3"/>
-        <path d="M22 14v17" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
-        <path d="M14 30h16v8L22 54 14 38z" fill="#257de0"/>
-        <path d="M8 56h28" stroke="#00b894" stroke-width="3" stroke-linecap="round"/>
-      </svg>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand-lockup" href="/" aria-label="Prumo — Do MEI ao patrimônio">
+        <svg class="brand-icon" viewBox="0 0 44 58" aria-hidden="true">
+          <circle cx="22" cy="8" r="6" fill="none" stroke="#00b894" stroke-width="3"/>
+          <path d="M22 14v17" stroke="#257de0" stroke-width="3" stroke-linecap="round"/>
+          <path d="M14 30h16v8L22 54 14 38z" fill="#257de0"/>
+          <path d="M8 56h28" stroke="#00b894" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-copy">
+          <strong>Prumo</strong>
+          <small>Do MEI ao patrimônio</small>
+        </span>
+      </a>
 
-      <span class="brand-copy">
-        <strong class="brand-name">Prumo</strong>
-        <span class="brand-tagline">Do MEI ao patrimônio</span>
-      </span>
-    </a>
+      <p class="nav-label">ESPAÇO FINANCEIRO</p>
+      <nav class="side-nav" aria-label="Navegação principal">
+        <a class="nav-item active" href="#overview">
+          <span class="nav-icon">▦</span>
+          <span>Visão geral</span>
+        </a>
+        <a class="nav-item" href="#cashFlowPanel">
+          <span class="nav-icon">↗</span>
+          <span>Fluxo de caixa</span>
+        </a>
+        <a class="nav-item" href="#pendingPanel">
+          <span class="nav-icon">◷</span>
+          <span>Pendências</span>
+        </a>
+      </nav>
 
-    <span class="demo-tag"><i></i> Demonstração de portfólio</span>
-  </header>
-
-  <main>
-    <section id="loginPanel" class="login-card">
-      <p class="eyebrow">SEU ESPAÇO FINANCEIRO</p>
-      <h1>Entre na sua conta</h1>
-      <p class="muted">Use um usuário de demonstração cadastrado no sistema.</p>
-
-      <form id="loginForm">
-        <label for="email">E-mail</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          required
-          placeholder="voce@exemplo.test"
-        >
-
-        <label for="password">Senha</label>
-        <input id="password" name="password" type="password" required>
-
-        <button type="submit">Entrar</button>
-        <p id="loginError" class="error" role="alert"></p>
-      </form>
-    </section>
-
-    <section id="dashboardPanel" hidden>
-      <div class="page-heading">
-        <div>
-          <p class="eyebrow">VISÃO GERAL</p>
-          <h1>Dashboard financeiro</h1>
-          <p class="muted">
-            Acompanhe os lançamentos das empresas às quais seu perfil tem acesso.
-          </p>
-        </div>
-        <button id="logoutButton" class="secondary" type="button">Sair</button>
+      <div class="sidebar-bottom">
+        <span class="demo-indicator"></span>
+        <span>Ambiente demonstrativo</span>
       </div>
+    </aside>
 
-      <form id="periodForm" class="period-form">
-        <label for="period">Período</label>
-        <input id="period" name="period" type="month" required>
-        <button type="submit">Atualizar</button>
-      </form>
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PRUMO · VISÃO GERAL</p>
+          <h1>Dashboard financeiro</h1>
+        </div>
 
+        <div class="top-actions">
+          <form id="periodForm" class="period-form">
+            <label class="sr-only" for="period">Período</label>
+            <input id="period" name="period" type="month" required>
+            <button type="submit">Atualizar</button>
+          </form>
+          <button id="logoutButton" class="icon-button" type="button">
+            Sair
+          </button>
+        </div>
+      </header>
+
+      <p class="muted intro">
+        Acompanhe os lançamentos das empresas às quais seu perfil tem acesso.
+      </p>
       <p id="dashboardError" class="error" role="alert"></p>
 
-      <div class="metrics">
+      <section class="metrics" aria-label="Resumo financeiro">
         <article class="metric">
-          <span>Faturamento registrado</span>
+          <div class="metric-heading">
+            <span>Faturamento registrado</span>
+            <span class="metric-icon blue-icon">↗</span>
+          </div>
           <strong id="revenue">—</strong>
           <small>Todas as receitas lançadas no período</small>
         </article>
 
         <article class="metric">
-          <span>Entradas recebidas</span>
+          <div class="metric-heading">
+            <span>Entradas recebidas</span>
+            <span class="metric-icon teal-icon">↓</span>
+          </div>
           <strong id="received">—</strong>
           <small>Receitas marcadas como recebidas</small>
         </article>
 
         <article class="metric">
-          <span>Saídas pagas</span>
+          <div class="metric-heading">
+            <span>Saídas pagas</span>
+            <span class="metric-icon orange-icon">↑</span>
+          </div>
           <strong id="expenses">—</strong>
           <small>Despesas marcadas como pagas</small>
         </article>
 
-        <article class="metric highlight">
-          <span>Fluxo de caixa</span>
+        <article class="metric cash-metric">
+          <div class="metric-heading">
+            <span>Fluxo de caixa</span>
+            <span class="metric-icon blue-icon">⌁</span>
+          </div>
           <strong id="cashFlow">—</strong>
           <small>Entradas recebidas menos saídas pagas</small>
         </article>
-      </div>
+      </section>
 
-      <article class="panel">
-        <h2>Valores pendentes</h2>
-        <div class="pending-grid">
-          <p>A receber <strong id="incomePending">—</strong></p>
-          <p>A pagar <strong id="expensePending">—</strong></p>
+      <section class="content-grid">
+        <article class="panel" id="cashFlowPanel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">MOVIMENTAÇÃO</p>
+              <h2>Entradas e saídas pagas</h2>
+            </div>
+            <span id="periodLabel" class="period-label">Período</span>
+          </div>
+
+          <div class="bar-group">
+            <div class="bar-label">
+              <span><i class="legend-dot teal-dot"></i> Entradas recebidas</span>
+              <strong id="incomeBarValue">—</strong>
+            </div>
+            <div class="bar-track">
+              <span id="incomeBar" class="bar-fill teal-fill"></span>
+            </div>
+          </div>
+
+          <div class="bar-group">
+            <div class="bar-label">
+              <span><i class="legend-dot blue-dot"></i> Saídas pagas</span>
+              <strong id="expenseBarValue">—</strong>
+            </div>
+            <div class="bar-track">
+              <span id="expenseBar" class="bar-fill blue-fill"></span>
+            </div>
+          </div>
+
+          <p class="panel-note">
+            Comparação dos valores pagos ou recebidos no período selecionado.
+          </p>
+        </article>
+
+        <article class="panel" id="pendingPanel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">ACOMPANHAMENTO</p>
+              <h2>Valores pendentes</h2>
+            </div>
+            <span class="status-dot"></span>
+          </div>
+
+          <div class="pending-row">
+            <span>A receber</span>
+            <strong id="incomePending">—</strong>
+          </div>
+          <div class="pending-row">
+            <span>A pagar</span>
+            <strong id="expensePending">—</strong>
+          </div>
+
+          <p class="panel-note">
+            Pendências ainda não alteram o fluxo de caixa realizado.
+          </p>
+        </article>
+      </section>
+
+      <section class="data-note">
+        <span class="note-icon">i</span>
+        <div>
+          <strong>Como ler este painel</strong>
+          <p id="explanation"></p>
+          <small id="entriesCount"></small>
         </div>
-      </article>
+      </section>
 
-      <article class="notice">
-        <strong id="periodLabel">Período</strong>
-        <p id="explanation"></p>
-        <small id="entriesCount"></small>
-      </article>
-    </section>
-  </main>
+      <footer>
+        <span>Prumo · Do MEI ao patrimônio</span>
+        <span>Dados demonstrativos</span>
+      </footer>
+    </main>
+  </div>
+
+  <section id="loginPanel" class="login-overlay" aria-labelledby="loginTitle">
+    <form id="loginForm" class="login-card">
+      <a class="login-brand" href="/" aria-label="Prumo">
+        <span class="login-brand-mark">P</span>
+        <span>Prumo</span>
+      </a>
+      <p class="eyebrow">SEU ESPAÇO FINANCEIRO</p>
+      <h2 id="loginTitle">Entre na sua conta</h2>
+      <p class="muted">Use um usuário de demonstração cadastrado no sistema.</p>
+
+      <label for="email">E-mail</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        required
+        placeholder="voce@exemplo.test"
+      >
+
+      <label for="password">Senha</label>
+      <input id="password" name="password" type="password" required>
+
+      <button class="login-submit" type="submit">Entrar</button>
+      <p id="loginError" class="error" role="alert"></p>
+    </form>
+  </section>
 
   <script src="/app.js"></script>
 </body>
