@@ -4,9 +4,17 @@ from sqlalchemy.orm import Session
 from app.api.dependencies import get_current_user
 from app.db.session import get_db
 from app.models import User
-from app.schemas import LoginRequest, TokenResponse, UserRead
-from app.schemas.auth import RegisterRequest
-from app.services.auth_service import login, register_client
+from app.schemas import UserRead
+from app.schemas.auth import (
+    LoginRequest,
+    RegisterRequest,
+    TokenResponse,
+)
+from app.services.auth_service import (
+    login,
+    register_account,
+)
+
 
 router = APIRouter(
     prefix="/auth",
@@ -24,7 +32,11 @@ def register_user(
     db: Session = Depends(get_db),
 ):
     try:
-        return register_client(db, data)
+        return register_account(
+            db,
+            data,
+        )
+
     except ValueError as error:
         raise HTTPException(
             status_code=409,
