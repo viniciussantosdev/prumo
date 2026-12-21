@@ -1,0 +1,89 @@
+.profile-picker {
+  min-width: 0;
+  margin: 20px 0 16px;
+  padding: 0;
+  border: 0;
+}
+
+.profile-picker legend {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.profile-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.profile-option {
+  position: relative;
+  display: block;
+  margin: 0;
+  cursor: pointer;
+}
+
+.profile-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.profile-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  height: 100%;
+  padding: 14px;
+  background: var(--field);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition:
+    background .15s ease,
+    border-color .15s ease;
+}
+
+.profile-content svg {
+  width: 26px;
+  height: 26px;
+  margin-bottom: 4px;
+  color: var(--muted);
+}
+
+.profile-content strong {
+  color: var(--text);
+  font-size: 15px;
+}
+
+.profile-content small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.profile-option:hover .profile-content {
+  border-color: var(--blue);
+}
+
+.profile-option input:checked + .profile-content {
+  background: #1d3045;
+  border-color: var(--blue);
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+
+.profile-option input:checked + .profile-content svg {
+  color: #75b5ff;
+}
+
+.profile-option input:focus-visible + .profile-content {
+  outline: 2px solid #75b5ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 360px) {
+  .profile-options {
+    grid-template-columns: 1fr;
+  }
+}

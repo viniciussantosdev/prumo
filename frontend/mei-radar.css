@@ -1,0 +1,115 @@
+.mei-section {
+  margin-top: 32px;
+}
+
+.mei-filters {
+  display: grid;
+  grid-template-columns: minmax(160px, 2fr) minmax(90px, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.mei-filters label {
+  margin-top: 0;
+}
+
+.mei-status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.mei-status {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mei-status.normal {
+  background: #123b32;
+  color: #55d8b7;
+}
+
+.mei-status.atencao {
+  background: #44351a;
+  color: #ffc35a;
+}
+
+.mei-status.limite_atingido,
+.mei-status.limite_ultrapassado {
+  background: #482326;
+  color: #ff9999;
+}
+
+.mei-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.mei-metrics > div {
+  padding: 14px;
+  background: var(--field);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.mei-metrics span,
+.mei-metrics strong {
+  display: block;
+}
+
+.mei-metrics span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.mei-metrics strong {
+  margin-top: 8px;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.mei-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+#meiProgressTrack {
+  height: 12px;
+}
+
+#meiProgressBar {
+  width: 0;
+  transition: width .25s ease;
+}
+
+.mei-note {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1000px) {
+  .mei-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .mei-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .mei-metrics {
+    grid-template-columns: 1fr;
+  }
+}

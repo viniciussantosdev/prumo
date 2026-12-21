@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151719">
+
+  <title>Prumo — Área do contador</title>
+
+  <link rel="stylesheet" href="/styles.css?v=metas-2">
+  <link rel="stylesheet" href="/contador.css?v=2">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/contador.html">
+        <svg viewBox="0 0 44 58" aria-hidden="true">
+          <circle cx="22" cy="8" r="6" fill="none"
+                  stroke="#00b894" stroke-width="3"/>
+          <path d="M22 14v17" stroke="#257de0" stroke-width="3"/>
+          <path d="M14 30h16v8L22 54 14 38z" fill="#257de0"/>
+          <path d="M8 56h28" stroke="#00b894" stroke-width="3"
+                stroke-linecap="round"/>
+        </svg>
+
+        <span>
+          <strong>Prumo</strong>
+          <small>Do MEI ao patrimônio</small>
+        </span>
+      </a>
+
+      <nav aria-label="Navegação do contador">
+        <a class="active" href="#advisorOverview">Visão geral</a>
+        <a href="#advisorCompanies">Empresas vinculadas</a>
+        <a href="#advisorDetails">Indicadores</a>
+      </nav>
+
+      <p class="sidebar-footer">Área do contador</p>
+    </aside>
+
+    <main id="advisorOverview" class="main-content">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">ÁREA DO CONTADOR</p>
+          <h1 id="advisorGreeting" aria-live="polite">Olá</h1>
+        </div>
+
+        <button id="advisorLogout" class="secondary" type="button">
+          Sair
+        </button>
+      </header>
+
+      <p id="advisorError" class="error" role="alert"></p>
+
+      <section class="advisor-summary" aria-label="Resumo do contador">
+        <article class="metric accent">
+          <span>Empresas vinculadas</span>
+          <strong id="advisorCompanyCount">—</strong>
+          <small>Vínculos ativos</small>
+        </article>
+
+        <article class="metric">
+          <span>Empresas MEI</span>
+          <strong id="advisorMeiCount">—</strong>
+          <small>Dentro dos vínculos ativos</small>
+        </article>
+      </section>
+
+      <section id="advisorCompanies" class="advisor-section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">CARTEIRA</p>
+            <h2>Empresas vinculadas</h2>
+            <p class="muted">
+              Selecione uma empresa para acompanhar seus indicadores.
+            </p>
+          </div>
+
+          <button id="refreshCompanies" class="secondary" type="button">
+            Atualizar
+          </button>
+        </div>
+
+        <p id="companyListMessage" class="muted" role="status"></p>
+
+        <div id="advisorCompanyList" class="advisor-company-list"></div>
+      </section>
+
+      <section id="advisorDetails" class="advisor-section" hidden>
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">EMPRESA SELECIONADA</p>
+            <h2 id="selectedCompanyName"></h2>
+            <p id="selectedTaxProfile" class="muted"></p>
+          </div>
+        </div>
+
+        <article class="panel">
+          <form id="advisorPeriodForm" class="advisor-period">
+            <div>
+              <label for="advisorPeriod">Período</label>
+              <input id="advisorPeriod" type="month" required
+                     min="1900-01" max="9999-12">
+            </div>
+
+            <button type="submit">Consultar</button>
+          </form>
+
+          <p id="advisorSummaryMessage" class="muted" role="status"></p>
+
+          <div id="advisorFinancialResult" hidden>
+            <div class="advisor-financial-grid">
+              <article class="metric">
+                <span>Faturamento registrado</span>
+                <strong id="advisorRevenue">—</strong>
+                <small>Receitas do período</small>
+              </article>
+
+              <article class="metric">
+                <span>Entradas recebidas</span>
+                <strong id="advisorIncome">—</strong>
+                <small>Receitas recebidas</small>
+              </article>
+
+              <article class="metric">
+                <span>Saídas pagas</span>
+                <strong id="advisorExpenses">—</strong>
+                <small>Despesas pagas</small>
+              </article>
+
+              <article class="metric accent">
+                <span>Fluxo de caixa</span>
+                <strong id="advisorCashFlow">—</strong>
+                <small>Entradas menos saídas pagas</small>
+              </article>
+            </div>
+
+            <div class="advisor-secondary-grid">
+              <article class="panel">
+                <h3>Pendências</h3>
+
+                <div class="pending-row">
+                  <span>A receber</span>
+                  <strong id="advisorPendingIncome">—</strong>
+                </div>
+
+                <div class="pending-row">
+                  <span>A pagar</span>
+                  <strong id="advisorPendingExpenses">—</strong>
+                </div>
+              </article>
+
+              <article class="panel">
+                <h3>Alertas da empresa</h3>
+                <ul id="advisorAlerts" class="advisor-alerts"></ul>
+              </article>
+            </div>
+
+            <article id="advisorMeiPanel" class="panel advisor-mei" hidden>
+              <h3>Radar do MEI</h3>
+
+              <p id="advisorMeiMessage" class="muted"></p>
+
+              <div id="advisorMeiResult" hidden>
+                <div class="advisor-mei-values">
+                  <div>
+                    <span>Faturamento anual</span>
+                    <strong id="advisorMeiRevenue">—</strong>
+                  </div>
+
+                  <div>
+                    <span>Limite cadastrado</span>
+                    <strong id="advisorMeiLimit">—</strong>
+                  </div>
+
+                  <div>
+                    <span>Valor restante</span>
+                    <strong id="advisorMeiRemaining">—</strong>
+                  </div>
+
+                  <div>
+                    <span>Utilização</span>
+                    <strong id="advisorMeiPercent">—</strong>
+                  </div>
+                </div>
+
+                <div id="advisorMeiTrack" class="track"
+                     role="progressbar"
+                     aria-label="Utilização do limite"
+                     aria-valuemin="0" aria-valuemax="100">
+                  <span id="advisorMeiBar" class="teal-fill"></span>
+                </div>
+
+                <p id="advisorMeiStatus" class="muted advisor-note"></p>
+                <p id="advisorMeiSource" class="muted advisor-note"></p>
+              </div>
+            </article>
+
+            <details class="panel explanation">
+              <summary>Como ler estes indicadores</summary>
+              <p id="advisorExplanation"></p>
+              <small id="advisorEntriesCount"></small>
+            </details>
+          </div>
+        </article>
+      </section>
+
+      <p class="advisor-disclaimer muted">
+        Ambiente demonstrativo. Os indicadores fiscais exigem
+        revisão profissional.
+      </p>
+    </main>
+  </div>
+
+  <script src="/contador.js?v=2"></script>
+</body>
+</html>

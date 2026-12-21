@@ -1,0 +1,11 @@
+[
+  {
+    "tax_profile": "MEI",
+    "valid_from": "2026-01-01",
+    "valid_until": "2026-12-31",
+    "annual_limit": "100000.00",
+    "alert_percent": "80.00",
+    "source": "Dados fictícios para demonstração do Prumo",
+    "review_status": "demonstrativo"
+  }
+]

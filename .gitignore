@@ -6,3 +6,6 @@ __pycache__/
 backend/data/*.db
 *.sqlite3
 .env
+
+#..\.venv\Scripts\Activate.ps1
+#python -m uvicorn app.main:app --reload --app-dir .\backend

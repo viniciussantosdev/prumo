@@ -1,0 +1,168 @@
+.advisor-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.advisor-section {
+  margin-top: 32px;
+}
+
+.advisor-company-list {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(260px, 100%), 1fr)
+  );
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.advisor-company-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.advisor-company-card.selected {
+  border-color: var(--blue);
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+
+.advisor-company-card h3 {
+  overflow-wrap: anywhere;
+}
+
+.advisor-company-card button {
+  width: 100%;
+  margin-top: auto;
+}
+
+.advisor-profile {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #1d3045;
+  color: #75b5ff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.advisor-period {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.advisor-period label {
+  margin-top: 0;
+}
+
+.advisor-financial-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.advisor-financial-grid .metric {
+  background: var(--field);
+}
+
+.advisor-secondary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.advisor-alerts {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 14px 0 0;
+  list-style: none;
+}
+
+.advisor-alerts li {
+  padding: 10px 12px;
+  background: #44351a;
+  color: #ffc35a;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.advisor-alerts li.no-alerts {
+  background: #123b32;
+  color: #55d8b7;
+}
+
+.advisor-mei {
+  margin-top: 14px;
+}
+
+.advisor-mei-values {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.advisor-mei-values > div {
+  padding: 12px;
+  background: var(--field);
+  border-radius: 8px;
+}
+
+.advisor-mei-values span,
+.advisor-mei-values strong {
+  display: block;
+}
+
+.advisor-mei-values span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.advisor-mei-values strong {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.advisor-note {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.advisor-disclaimer {
+  margin-top: 28px;
+}
+
+@media (max-width: 1100px) {
+  .advisor-financial-grid,
+  .advisor-mei-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .advisor-summary,
+  .advisor-secondary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .advisor-financial-grid,
+  .advisor-mei-values {
+    grid-template-columns: 1fr;
+  }
+}
