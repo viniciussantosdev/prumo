@@ -1,393 +1,257 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#151719">
-  <title>Prumo — Dashboard financeiro</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17191a">
 
-  <link rel="stylesheet" href="/styles.css?v=metas-2">
-  <link rel="stylesheet" href="/mei-radar.css?v=1">
-  <link rel="stylesheet" href="/login-profile.css?v=1">
+    <title>Prumo | Entrar</title>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg.png">
+    <link rel="stylesheet" href="/workspace.css?v=2">
+
+    <style>
+        .brand-lockup .brand-symbol {
+            width: 88px;
+            height: 88px;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 760px) {
+            .brand-lockup .brand-symbol {
+                width: 64px;
+                height: 64px;
+            }
+        }
+    </style>
 </head>
 
-<body>
-  <section id="loginPanel" class="login-overlay">
-    <form id="loginForm" class="login-card">
-      <p class="brand-name">Prumo<span>.</span></p>
-      <p class="eyebrow">ESPAÇO FINANCEIRO</p>
-      <h1>Entre na sua conta</h1>
-      <p class="muted">Selecione seu perfil para continuar.</p>
+<body class="auth-page">
 
-      <fieldset class="profile-picker">
-        <legend>Como deseja acessar?</legend>
+    <main class="auth-layout">
 
-        <div class="profile-options">
-          <label class="profile-option">
-            <input type="radio" name="role"
-                   value="cliente" checked required>
+        <section class="auth-brand">
 
-            <span class="profile-content">
-              <svg viewBox="0 0 24 24" fill="none"
-                   aria-hidden="true">
-                <path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"
-                      stroke="currentColor" stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"/>
-                <path d="M9 10h2m2 0h2"
-                      stroke="currentColor" stroke-width="1.8"
-                      stroke-linecap="round"/>
-              </svg>
+            <div class="brand-lockup">
 
-              <strong>Sou empresa</strong>
-              <small>Gestão financeira</small>
-            </span>
-          </label>
+                <svg
+                    class="brand-symbol"
+                    viewBox="0 0 100 100"
+                    role="img"
+                    aria-label="Símbolo Prumo"
+                >
+                    <circle
+                        cx="50" cy="19" r="5"
+                        fill="none"
+                        stroke="#00b894"
+                        stroke-width="3"
+                    />
 
-          <label class="profile-option">
-            <input type="radio" name="role"
-                   value="consultor" required>
+                    <path
+                        d="M50 24 V46"
+                        stroke="#257de0"
+                        stroke-width="3"
+                    />
 
-            <span class="profile-content">
-              <svg viewBox="0 0 24 24" fill="none"
-                   aria-hidden="true">
-                <rect x="4" y="3" width="16" height="18" rx="2"
-                      stroke="currentColor" stroke-width="1.8"/>
-                <path d="M8 16v-4m4 4V8m4 8v-6"
-                      stroke="currentColor" stroke-width="1.8"
-                      stroke-linecap="round"/>
-              </svg>
+                    <path
+                        d="M40 46 H50 V82 L40 58 Z"
+                        fill="#257de0"
+                    />
 
-              <strong>Sou contador</strong>
-              <small>Área do contador</small>
-            </span>
-          </label>
-        </div>
-      </fieldset>
+                    <path
+                        d="M50 46 H60 V58 L50 82 Z"
+                        fill="#1b63b8"
+                    />
 
-      <label for="email">E-mail</label>
-      <input id="email" name="email" type="email"
-             autocomplete="username" required>
+                    <path
+                        d="M33 89 H67"
+                        stroke="#00b894"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                    />
+                </svg>
 
-      <label for="password">Senha</label>
-      <input id="password" name="password" type="password"
-             autocomplete="current-password" required>
+                <div>
+                    <h1>Prumo</h1>
+                    <p>Do MEI ao patrimônio</p>
+                </div>
 
-      <button type="submit">Entrar</button>
-
-      <button id="showRegister" class="secondary" type="button">
-        Criar conta
-      </button>
-
-      <p id="loginError" class="error" role="alert"></p>
-      <p id="registerSuccess" class="muted" role="status"></p>
-    </form>
-
-    <form id="registerForm" class="login-card" hidden>
-      <p class="brand-name">Prumo<span>.</span></p>
-      <p class="eyebrow">CADASTRO</p>
-      <h1>Criar conta</h1>
-      <p class="muted">
-        Informe seus dados para acessar o Prumo.
-      </p>
-
-      <label for="registerName">Nome</label>
-      <input id="registerName" name="name"
-             maxlength="120" autocomplete="name" required>
-
-      <label for="registerEmail">E-mail</label>
-      <input id="registerEmail" name="email" type="email"
-             maxlength="254" autocomplete="email" required>
-
-      <label for="registerPassword">Senha</label>
-      <input id="registerPassword" name="password"
-             type="password" minlength="8" maxlength="128"
-             autocomplete="new-password" required>
-
-      <label for="confirmPassword">Confirmar senha</label>
-      <input id="confirmPassword" type="password"
-             minlength="8" maxlength="128"
-             autocomplete="new-password" required>
-
-      <button id="registerButton" type="submit">
-        Cadastrar conta
-      </button>
-
-      <button id="backToLogin" class="secondary" type="button">
-        Voltar para o login
-      </button>
-
-      <p id="registerError" class="error" role="alert"></p>
-    </form>
-  </section>
-
-  <div id="appShell" class="app-shell" hidden>
-    <aside class="sidebar">
-      <a class="brand" href="/">
-        <svg viewBox="0 0 44 58" aria-hidden="true">
-          <circle cx="22" cy="8" r="6" fill="none"
-                  stroke="#00b894" stroke-width="3"/>
-          <path d="M22 14v17" stroke="#257de0" stroke-width="3"/>
-          <path d="M14 30h16v8L22 54 14 38z" fill="#257de0"/>
-          <path d="M8 56h28" stroke="#00b894" stroke-width="3"
-                stroke-linecap="round"/>
-        </svg>
-
-        <span>
-          <strong>Prumo</strong>
-          <small>Do MEI ao patrimônio</small>
-        </span>
-      </a>
-
-      <nav aria-label="Navegação principal">
-        <a class="active" href="#overview">Visão geral</a>
-        <a href="#cashFlowPanel">Fluxo de caixa</a>
-        <a href="#pendingPanel">Pendências</a>
-        <a href="#meiRadarPanel">Radar do MEI</a>
-        <a href="#goalsPanel">Metas</a>
-      </nav>
-
-      <p class="sidebar-footer">Ambiente demonstrativo</p>
-    </aside>
-
-    <main id="overview" class="main-content">
-      <header class="page-header">
-        <div>
-          <p class="eyebrow">DASHBOARD FINANCEIRO</p>
-          <h1 id="userGreeting" aria-live="polite">Olá</h1>
-        </div>
-
-        <div class="header-actions">
-          <form id="periodForm">
-            <label for="period">Período</label>
-            <input id="period" type="month" required>
-            <button type="submit">Atualizar</button>
-          </form>
-
-          <button id="logoutButton" class="secondary" type="button">
-            Sair
-          </button>
-        </div>
-      </header>
-
-      <p id="dashboardError" class="error" role="alert"></p>
-
-      <section class="metrics" aria-label="Resumo financeiro">
-        <article class="metric">
-          <span>Faturamento registrado</span>
-          <strong id="revenue">—</strong>
-          <small>Receitas lançadas</small>
-        </article>
-
-        <article class="metric">
-          <span>Entradas recebidas</span>
-          <strong id="received">—</strong>
-          <small>Recebimentos no período</small>
-        </article>
-
-        <article class="metric">
-          <span>Saídas pagas</span>
-          <strong id="expenses">—</strong>
-          <small>Despesas pagas</small>
-        </article>
-
-        <article class="metric accent">
-          <span>Fluxo de caixa</span>
-          <strong id="cashFlow">—</strong>
-          <small>Entradas menos saídas pagas</small>
-        </article>
-      </section>
-
-      <section class="overview-grid">
-        <article id="cashFlowPanel" class="panel">
-          <div class="panel-header">
-            <h2>Movimentação</h2>
-            <span id="periodLabel" class="muted">Período</span>
-          </div>
-
-          <div class="bar-row">
-            <div>
-              <span>Entradas recebidas</span>
-              <strong id="incomeBarValue">—</strong>
-            </div>
-            <div class="track">
-              <span id="incomeBar" class="teal-fill"></span>
-            </div>
-          </div>
-
-          <div class="bar-row">
-            <div>
-              <span>Saídas pagas</span>
-              <strong id="expenseBarValue">—</strong>
-            </div>
-            <div class="track">
-              <span id="expenseBar" class="blue-fill"></span>
-            </div>
-          </div>
-        </article>
-
-        <article id="pendingPanel" class="panel">
-          <h2>Pendências</h2>
-
-          <div class="pending-row">
-            <span>A receber</span>
-            <strong id="incomePending">—</strong>
-          </div>
-
-          <div class="pending-row">
-            <span>A pagar</span>
-            <strong id="expensePending">—</strong>
-          </div>
-        </article>
-      </section>
-
-      <section id="meiRadarPanel" class="mei-section">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">ACOMPANHAMENTO</p>
-            <h2>Radar do MEI</h2>
-            <p class="muted">
-              Acompanhe o faturamento anual registrado.
-            </p>
-          </div>
-        </div>
-
-        <article class="panel">
-          <form id="meiFilterForm" class="mei-filters">
-            <div>
-              <label for="meiCompany">Empresa MEI</label>
-              <select id="meiCompany" required>
-                <option value="">Selecione uma empresa</option>
-              </select>
             </div>
 
-            <div>
-              <label for="meiYear">Ano</label>
-              <input id="meiYear" type="number"
-                     min="1900" max="9999" required>
+            <div class="auth-intro">
+                <span class="eyebrow">PLATAFORMA FINANCEIRA</span>
+
+                <h2>Clareza para suas finanças.</h2>
+
+                <p>
+                    Organize seus lançamentos, acompanhe metas
+                    e visualize os indicadores da sua empresa.
+                </p>
             </div>
 
-            <button id="meiUpdateButton" type="submit" disabled>
-              Consultar
-            </button>
-          </form>
+        </section>
 
-          <p id="meiMessage" class="muted" role="status"></p>
+        <section class="auth-card">
 
-          <div id="meiResult" hidden>
-            <div class="mei-status-row">
-              <strong id="meiCompanyName"></strong>
-              <span id="meiStatus" class="mei-status"></span>
+            <div id="loginSection">
+
+                <span class="eyebrow">ACESSO</span>
+
+                <h2>Entre na sua conta</h2>
+
+                <p class="muted">
+                    Selecione seu perfil para continuar.
+                </p>
+
+                <form id="loginForm" class="stack-form">
+
+                    <label>
+                        Perfil de acesso
+
+                        <select id="loginRole" required>
+                            <option value="cliente">
+                                Empresa / Cliente
+                            </option>
+
+                            <option value="consultor">
+                                Consultor / Contador
+                            </option>
+                        </select>
+                    </label>
+
+                    <label>
+                        E-mail
+
+                        <input
+                            id="loginEmail"
+                            type="email"
+                            autocomplete="email"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Senha
+
+                        <input
+                            id="loginPassword"
+                            type="password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </label>
+
+                    <button class="primary-button" type="submit">
+                        Entrar
+                    </button>
+
+                </form>
+
+                <p class="auth-switch">
+                    Ainda não tem uma conta?
+
+                    <button
+                        id="showRegister"
+                        class="text-button"
+                        type="button"
+                    >
+                        Criar conta
+                    </button>
+                </p>
+
             </div>
 
-            <div class="mei-metrics">
-              <div>
-                <span>Faturamento registrado</span>
-                <strong id="meiRevenue">—</strong>
-              </div>
-              <div>
-                <span>Limite cadastrado</span>
-                <strong id="meiLimit">—</strong>
-              </div>
-              <div>
-                <span>Valor restante</span>
-                <strong id="meiRemaining">—</strong>
-              </div>
-              <div>
-                <span>Projeção anual</span>
-                <strong id="meiProjection">—</strong>
-              </div>
+            <div id="registerSection" hidden>
+
+                <span class="eyebrow">CADASTRO</span>
+
+                <h2>Criar conta</h2>
+
+                <p class="muted">
+                    Informe seus dados de acesso.
+                </p>
+
+                <form id="registerForm" class="stack-form">
+
+                    <label>
+                        Nome completo
+
+                        <input
+                            id="registerName"
+                            type="text"
+                            autocomplete="name"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Perfil
+
+                        <select id="registerRole" required>
+                            <option value="cliente">
+                                Empresa / Cliente
+                            </option>
+
+                            <option value="consultor">
+                                Consultor / Contador
+                            </option>
+                        </select>
+                    </label>
+
+                    <label>
+                        E-mail
+
+                        <input
+                            id="registerEmail"
+                            type="email"
+                            autocomplete="email"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Senha
+
+                        <input
+                            id="registerPassword"
+                            type="password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                    </label>
+
+                    <button class="primary-button" type="submit">
+                        Criar conta
+                    </button>
+
+                </form>
+
+                <p class="auth-switch">
+                    <button
+                        id="showLogin"
+                        class="text-button"
+                        type="button"
+                    >
+                        Voltar para o login
+                    </button>
+                </p>
+
             </div>
 
-            <div class="mei-progress-label">
-              <span>Utilização do limite</span>
-              <strong id="meiPercent">—</strong>
-            </div>
+            <p
+                id="authMessage"
+                class="form-message"
+                role="status"
+                aria-live="polite"
+            ></p>
 
-            <div id="meiProgressTrack" class="track"
-                 role="progressbar"
-                 aria-label="Utilização do limite"
-                 aria-valuemin="0" aria-valuemax="100">
-              <span id="meiProgressBar" class="teal-fill"></span>
-            </div>
+        </section>
 
-            <p id="meiExplanation" class="muted mei-note"></p>
-            <p id="meiSource" class="muted mei-note"></p>
-          </div>
-        </article>
-      </section>
-
-      <section id="goalsPanel" class="goals-section">
-        <div class="section-header">
-          <div>
-            <p class="eyebrow">PLANEJAMENTO</p>
-            <h2>Metas financeiras</h2>
-            <p class="muted">
-              Acompanhe o progresso dos seus objetivos.
-            </p>
-          </div>
-
-          <button id="openGoalDialog" type="button" hidden>
-            ＋ Nova meta
-          </button>
-        </div>
-
-        <p id="goalError" class="error" role="alert"></p>
-        <div id="goalsList" class="goals-list"></div>
-      </section>
-
-      <details class="panel explanation">
-        <summary>Como ler os indicadores</summary>
-        <p id="explanation"></p>
-        <small id="entriesCount"></small>
-      </details>
     </main>
-  </div>
 
-  <dialog id="goalDialog" aria-labelledby="goalDialogTitle">
-    <form id="goalForm" class="dialog-form">
-      <div class="dialog-header">
-        <h2 id="goalDialogTitle">Nova meta</h2>
+    <script src="/client.js?v=1"></script>
+    <script src="/auth-ui.js?v=1"></script>
 
-        <button id="closeGoalDialog" class="secondary" type="button"
-                aria-label="Fechar">×</button>
-      </div>
-
-      <label for="goalCompany">Empresa</label>
-      <select id="goalCompany" name="company_id" required></select>
-
-      <label for="goalTitle">Nome da meta</label>
-      <input id="goalTitle" name="title" maxlength="150" required
-             placeholder="Ex.: Reserva de emergência">
-
-      <div class="form-grid">
-        <div>
-          <label for="targetAmount">Valor desejado (R$)</label>
-          <input id="targetAmount" name="target_amount" type="number"
-                 min="0.01" step="0.01" required>
-        </div>
-
-        <div>
-          <label for="savedAmount">Já guardado (R$)</label>
-          <input id="savedAmount" name="saved_amount" type="number"
-                 min="0" step="0.01" value="0" required>
-        </div>
-      </div>
-
-      <label for="goalDeadline">Prazo</label>
-      <input id="goalDeadline" name="deadline" type="date" required>
-
-      <p class="muted">
-        A sugestão mensal será calculada com base no prazo.
-      </p>
-
-      <p id="formError" class="error" role="alert"></p>
-      <button type="submit">Salvar meta</button>
-    </form>
-  </dialog>
-
-  <script src="/app.js?v=contador-1"></script>
-  <script src="/register.js?v=1"></script>
-  <script src="/mei-radar.js?v=1"></script>
 </body>
 </html>

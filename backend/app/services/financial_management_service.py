@@ -44,9 +44,15 @@ def get_owned_entry(
     entry = db.get(Entry, entry_id)
 
     if entry is None:
-        raise LookupError("Lançamento não encontrado.")
+        raise LookupError(
+            "Lançamento não encontrado."
+        )
 
-    require_owned_company(db, user, entry.company_id)
+    require_owned_company(
+        db,
+        user,
+        entry.company_id,
+    )
 
     return entry
 
@@ -59,9 +65,15 @@ def get_owned_budget(
     budget = db.get(Budget, budget_id)
 
     if budget is None:
-        raise LookupError("Orçamento não encontrado.")
+        raise LookupError(
+            "Orçamento não encontrado."
+        )
 
-    require_owned_company(db, user, budget.company_id)
+    require_owned_company(
+        db,
+        user,
+        budget.company_id,
+    )
 
     return budget
 
@@ -72,11 +84,15 @@ def update_entry(
     entry_id: int,
     data: EntryCreate,
 ) -> Entry:
-    entry = get_owned_entry(db, user, entry_id)
+    entry = get_owned_entry(
+        db,
+        user,
+        entry_id,
+    )
 
     if data.company_id != entry.company_id:
         raise PermissionError(
-            "Não é possível transferir o lançamento para outra empresa."
+            "Não é possível transferir o lançamento."
         )
 
     description = data.description.strip()
@@ -105,7 +121,11 @@ def delete_entry(
     user: User,
     entry_id: int,
 ) -> None:
-    entry = get_owned_entry(db, user, entry_id)
+    entry = get_owned_entry(
+        db,
+        user,
+        entry_id,
+    )
 
     db.delete(entry)
     db.commit()
@@ -115,20 +135,31 @@ def list_owned_budgets(
     db: Session,
     user: User,
     company_id: int,
-    month: str,
+    month: str | None = None,
 ) -> list[Budget]:
-    require_owned_company(db, user, company_id)
-
-    query = (
-        select(Budget)
-        .where(
-            Budget.company_id == company_id,
-            Budget.month == month,
-        )
-        .order_by(Budget.category)
+    require_owned_company(
+        db,
+        user,
+        company_id,
     )
 
-    return list(db.scalars(query).all())
+    query = select(Budget).where(
+        Budget.company_id == company_id,
+    )
+
+    if month:
+        query = query.where(
+            Budget.month == month,
+        )
+
+    query = query.order_by(
+        Budget.month.desc(),
+        Budget.category,
+    )
+
+    return list(
+        db.scalars(query).all()
+    )
 
 
 def update_budget(
@@ -137,17 +168,23 @@ def update_budget(
     budget_id: int,
     data: BudgetCreate,
 ) -> Budget:
-    budget = get_owned_budget(db, user, budget_id)
+    budget = get_owned_budget(
+        db,
+        user,
+        budget_id,
+    )
 
     if data.company_id != budget.company_id:
         raise PermissionError(
-            "Não é possível transferir o orçamento para outra empresa."
+            "Não é possível transferir o orçamento."
         )
 
     category = data.category.strip()
 
     if not category:
-        raise ValueError("Informe a categoria.")
+        raise ValueError(
+            "Informe a categoria."
+        )
 
     duplicate = db.scalar(
         select(Budget.id).where(
@@ -169,6 +206,7 @@ def update_budget(
 
     try:
         db.commit()
+
     except IntegrityError as error:
         db.rollback()
 
@@ -186,7 +224,11 @@ def delete_budget(
     user: User,
     budget_id: int,
 ) -> None:
-    budget = get_owned_budget(db, user, budget_id)
+    budget = get_owned_budget(
+        db,
+        user,
+        budget_id,
+    )
 
     db.delete(budget)
     db.commit()

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17191a">
+
+    <title>Prumo | Meu cadastro</title>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+
+    <link rel="stylesheet" href="/workspace.css?v=2">
+    <link rel="stylesheet" href="/cadastro.css?v=2">
+</head>
+
+<body>
+
+    <main class="cadastro-layout">
+
+        <header class="cadastro-header">
+
+            <div>
+                <span class="eyebrow">PRUMO</span>
+
+                <h1>Meu cadastro</h1>
+
+                <p class="muted" id="cadastroSubtitle">
+                    Verificando sua conta...
+                </p>
+            </div>
+
+            <a
+                class="secondary-button"
+                href="/workspace.html#/visao-geral"
+            >
+                Voltar ao painel
+            </a>
+
+        </header>
+
+        <p
+            id="cadastroMessage"
+            class="form-message"
+            role="status"
+            aria-live="polite"
+        ></p>
+
+        <section id="companySection" hidden>
+
+            <div class="panel">
+
+                <h2>Empresas</h2>
+
+                <p class="muted">
+                    Selecione uma empresa ou cadastre uma nova.
+                </p>
+
+                <div class="stack-form">
+
+                    <label>
+                        Empresa
+
+                        <select id="companyPicker">
+                            <option value="">Nova empresa</option>
+                        </select>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <h2 id="companyFormTitle">
+                    Cadastrar empresa
+                </h2>
+
+                <form id="companyForm" class="stack-form">
+
+                    <div class="photo-area">
+
+                        <img
+                            id="companyPhotoPreview"
+                            alt="Logotipo da empresa"
+                            hidden
+                        >
+
+                        <div
+                            id="companyPhotoPlaceholder"
+                            class="photo-placeholder"
+                        >
+                            E
+                        </div>
+
+                        <div class="photo-controls">
+
+                            <label>
+                                Foto ou logotipo da empresa
+
+                                <input
+                                    id="companyPhotoInput"
+                                    type="file"
+                                    accept="image/jpeg,image/png"
+                                >
+                            </label>
+
+                            <small class="muted">
+                                JPG ou PNG, até 2 MB.
+                            </small>
+
+                            <button
+                                id="removeCompanyPhoto"
+                                class="secondary-button"
+                                type="button"
+                            >
+                                Remover imagem
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="cadastro-grid">
+
+                        <label>
+                            Nome fantasia
+
+                            <input
+                                name="name"
+                                maxlength="160"
+                                required
+                            >
+                        </label>
+
+                        <label>
+                            Razão social
+
+                            <input
+                                name="legal_name"
+                                maxlength="160"
+                                required
+                            >
+                        </label>
+
+                        <label>
+                            CNPJ
+
+                            <input
+                                name="cnpj"
+                                placeholder="00.000.000/0000-00"
+                                maxlength="18"
+                                required
+                            >
+                        </label>
+
+                        <label>
+                            Perfil tributário
+
+                            <select name="tax_profile" required>
+                                <option value="MEI">MEI</option>
+                                <option value="ME">ME</option>
+                                <option value="Demonstrativo">
+                                    Demonstrativo
+                                </option>
+                            </select>
+                        </label>
+
+                        <label>
+                            E-mail de contato
+
+                            <input
+                                name="contact_email"
+                                type="email"
+                                maxlength="254"
+                            >
+                        </label>
+
+                        <label>
+                            Telefone
+
+                            <input
+                                name="phone"
+                                type="tel"
+                                maxlength="30"
+                            >
+                        </label>
+
+                    </div>
+
+                    <div class="inline-actions">
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                        >
+                            Salvar empresa
+                        </button>
+
+                        <button
+                            id="newCompanyButton"
+                            type="button"
+                            class="secondary-button"
+                        >
+                            Nova empresa
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <section id="advisorSection" hidden>
+
+            <div class="panel">
+
+                <h2>Perfil profissional</h2>
+
+                <form id="advisorForm" class="stack-form">
+
+                    <div class="photo-area">
+
+                        <img
+                            id="photoPreview"
+                            alt="Foto do consultor"
+                            hidden
+                        >
+
+                        <div
+                            id="photoPlaceholder"
+                            class="photo-placeholder"
+                        >
+                            P
+                        </div>
+
+                        <div class="photo-controls">
+
+                            <label>
+                                Foto de perfil
+
+                                <input
+                                    id="photoInput"
+                                    type="file"
+                                    accept="image/jpeg,image/png"
+                                >
+                            </label>
+
+                            <small class="muted">
+                                JPG ou PNG, até 2 MB.
+                            </small>
+
+                            <button
+                                id="removePhotoButton"
+                                class="secondary-button"
+                                type="button"
+                            >
+                                Remover foto
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="cadastro-grid">
+
+                        <label>
+                            Nome completo
+
+                            <input
+                                id="advisorName"
+                                name="name"
+                                maxlength="120"
+                                autocomplete="name"
+                                required
+                            >
+                        </label>
+
+                        <label>
+                            E-mail de acesso
+
+                            <input
+                                id="advisorEmail"
+                                name="email"
+                                type="email"
+                                maxlength="254"
+                                autocomplete="email"
+                                required
+                            >
+                        </label>
+
+                        <label id="passwordField" hidden>
+                            Senha atual
+
+                            <input
+                                name="current_password"
+                                type="password"
+                                autocomplete="current-password"
+                            >
+                        </label>
+
+                        <label>
+                            CRC
+
+                            <input
+                                name="crc"
+                                maxlength="40"
+                                placeholder="Ex.: SP-000000/O"
+                            >
+                        </label>
+
+                        <label>
+                            Telefone
+
+                            <input
+                                name="phone"
+                                type="tel"
+                                maxlength="30"
+                            >
+                        </label>
+
+                    </div>
+
+                    <label>
+                        Apresentação profissional
+
+                        <textarea
+                            name="bio"
+                            rows="5"
+                            maxlength="1000"
+                        ></textarea>
+                    </label>
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                    >
+                        Salvar perfil
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <footer class="workspace-footer">
+            Prumo · Ambiente demonstrativo
+        </footer>
+
+    </main>
+
+    <script src="/client.js?v=1"></script>
+    <script src="/cadastro.js?v=2"></script>
+
+</body>
+</html>

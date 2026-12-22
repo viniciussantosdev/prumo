@@ -1,11 +1,41 @@
-.venv/
-**/.venv/
+# Python
 __pycache__/
 **/__pycache__/
 *.py[cod]
-backend/data/*.db
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+**/.venv/
+
+# Bancos locais
+*.db
+*.db-*
+*.sqlite
 *.sqlite3
+*.sqlite3-*
+
+# Configuracoes e segredos
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editores
+.vscode/
+.idea/
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
 
 #..\.venv\Scripts\Activate.ps1
-#python -m uvicorn app.main:app --reload --app-dir .\backend
+#python -m uvicorn app.main:app --reload --app-dir .\backend --port 8001
