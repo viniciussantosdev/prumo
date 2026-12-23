@@ -1,17 +1,43 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
     <meta name="theme-color" content="#17191a">
 
     <title>Prumo | Espaço financeiro</title>
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1">
+    <link
+        rel="icon"
+        type="image/svg+xml"
+        href="/favicon.svg?v=1"
+    >
 
-    <link rel="stylesheet" href="/workspace.css?v=2">
-    <link rel="stylesheet" href="/financial-ui.css?v=1">
-    <link rel="stylesheet" href="/dashboard-ui.css?v=1">
+    <link
+        rel="stylesheet"
+        href="/workspace.css?v=2"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/financial-ui.css?v=2"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/dashboard-ui.css?v=1"
+    >
+
+    <link
+        rel="stylesheet"
+        href="/cash-forecast.css?v=1"
+    >
 
     <style>
         .sidebar .sidebar-brand {
@@ -83,7 +109,11 @@
         Verificando sua sessão...
     </div>
 
-    <div id="workspaceShell" class="workspace-shell" hidden>
+    <div
+        id="workspaceShell"
+        class="workspace-shell"
+        hidden
+    >
 
         <aside class="sidebar">
 
@@ -92,9 +122,14 @@
                 href="#/visao-geral"
                 aria-label="Prumo — Visão geral"
             >
-                <svg viewBox="0 0 100 100" aria-hidden="true">
+                <svg
+                    viewBox="0 0 100 100"
+                    aria-hidden="true"
+                >
                     <circle
-                        cx="50" cy="19" r="5"
+                        cx="50"
+                        cy="19"
+                        r="5"
                         fill="none"
                         stroke="#ffffff"
                         stroke-width="3"
@@ -132,7 +167,10 @@
                 type="button"
                 aria-label="Sair da conta"
             >
-                <span class="side-icon" aria-hidden="true">
+                <span
+                    class="side-icon"
+                    aria-hidden="true"
+                >
                     <svg viewBox="0 0 24 24">
                         <path d="M10 17v3H4V4h6v3"/>
                         <path d="M9 12h12"/>
@@ -152,8 +190,13 @@
             <header class="workspace-header">
 
                 <div class="header-title">
-                    <h1 id="pageTitle">Visão geral</h1>
-                    <p id="pageSubtitle">Seu espaço financeiro</p>
+                    <h1 id="pageTitle">
+                        Visão geral
+                    </h1>
+
+                    <p id="pageSubtitle">
+                        Seu espaço financeiro
+                    </p>
                 </div>
 
                 <div class="header-controls">
@@ -199,6 +242,7 @@
                 class="financial-toolbar"
                 hidden
             >
+
                 <button
                     id="newFinancialRecord"
                     class="primary-button"
@@ -220,6 +264,7 @@
                     role="status"
                     aria-live="polite"
                 ></p>
+
             </div>
 
             <main
@@ -258,29 +303,48 @@
 
         </div>
 
-        <div id="financialList" hidden></div>
+        <div
+            id="financialList"
+            hidden
+        ></div>
 
-        <form id="financialForm" class="stack-form" hidden>
+        <form
+            id="financialForm"
+            class="stack-form"
+            hidden
+        >
 
             <label id="entryKindField">
                 Tipo
 
                 <select name="kind">
-                    <option value="income">Receita</option>
-                    <option value="expense">Despesa</option>
+                    <option value="income">
+                        Receita
+                    </option>
+
+                    <option value="expense">
+                        Despesa
+                    </option>
                 </select>
             </label>
 
             <label id="entryDescriptionField">
                 Descrição
 
-                <input name="description" maxlength="180">
-            </label>
+                <input
+                    name="description"
+                    maxlength="180"
+                >
+            </label:
 
             <label>
                 Categoria
 
-                <input name="category" maxlength="80" required>
+                <input
+                    name="category"
+                    maxlength="80"
+                    required
+                >
             </label>
 
             <label>
@@ -299,14 +363,20 @@
             <label id="entryDateField">
                 Data do lançamento
 
-                <input name="entry_date" type="date">
+                <input
+                    name="entry_date"
+                    type="date"
+                >
             </label>
 
             <label
                 id="entryPaidField"
                 class="checkbox-label"
             >
-                <input name="paid" type="checkbox">
+                <input
+                    name="paid"
+                    type="checkbox"
+                >
 
                 <span>Pago ou recebido</span>
             </label>
@@ -314,12 +384,18 @@
             <label id="budgetMonthField">
                 Mês do orçamento
 
-                <input name="month" type="month">
+                <input
+                    name="month"
+                    type="month"
+                >
             </label>
 
             <div class="inline-actions">
 
-                <button class="primary-button" type="submit">
+                <button
+                    class="primary-button"
+                    type="submit"
+                >
                     Salvar
                 </button>
 
@@ -345,10 +421,17 @@
     </dialog>
 
     <script src="/client.js?v=1"></script>
+
     <script src="/workspace.js?v=1"></script>
+
     <script src="/workspace-profile.js?v=2"></script>
+
     <script src="/financial-ui.js?v=2"></script>
+
     <script src="/dashboard-ui.js?v=1"></script>
 
+    <script src="/cash-forecast.js?v=1"></script>
+
 </body>
+
 </html>

@@ -17,6 +17,59 @@
             flex-shrink: 0;
         }
 
+        .password-field {
+            display: grid;
+            gap: 6px;
+        }
+
+        .password-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .password-input-wrapper input {
+            padding-right: 48px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 7px;
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 7px;
+            background: transparent;
+            color: #a0a8ad;
+            cursor: pointer;
+        }
+
+        .password-toggle:hover {
+            background: #257de025;
+            color: #69aaff;
+        }
+
+        .password-toggle:focus-visible {
+            outline: 2px solid #257de0;
+            outline-offset: 2px;
+        }
+
+        .password-toggle svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .password-toggle [hidden] {
+            display: none !important;
+        }
+
         @media (max-width: 760px) {
             .brand-lockup .brand-symbol {
                 width: 64px;
@@ -41,7 +94,9 @@
                     aria-label="Símbolo Prumo"
                 >
                     <circle
-                        cx="50" cy="19" r="5"
+                        cx="50"
+                        cy="19"
+                        r="5"
                         fill="none"
                         stroke="#00b894"
                         stroke-width="3"
@@ -79,7 +134,9 @@
             </div>
 
             <div class="auth-intro">
-                <span class="eyebrow">PLATAFORMA FINANCEIRA</span>
+                <span class="eyebrow">
+                    PLATAFORMA FINANCEIRA
+                </span>
 
                 <h2>Clareza para suas finanças.</h2>
 
@@ -130,18 +187,74 @@
                         >
                     </label>
 
-                    <label>
-                        Senha
+                    <div class="password-field">
 
-                        <input
-                            id="loginPassword"
-                            type="password"
-                            autocomplete="current-password"
-                            required
-                        >
-                    </label>
+                        <label for="loginPassword">
+                            Senha
+                        </label>
 
-                    <button class="primary-button" type="submit">
+                        <div class="password-input-wrapper">
+
+                            <input
+                                id="loginPassword"
+                                type="password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                id="toggleLoginPassword"
+                                class="password-toggle"
+                                type="button"
+                                aria-label="Mostrar senha"
+                                title="Mostrar senha"
+                            >
+
+                                <svg
+                                    id="passwordVisibleIcon"
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                >
+                                    <path
+                                        d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"
+                                    />
+
+                                    <circle
+                                        cx="12"
+                                        cy="12"
+                                        r="3"
+                                    />
+                                </svg>
+
+                                <svg
+                                    id="passwordHiddenIcon"
+                                    viewBox="0 0 24 24"
+                                    aria-hidden="true"
+                                    hidden
+                                >
+                                    <path
+                                        d="M3 3l18 18"
+                                    />
+
+                                    <path
+                                        d="M10.6 5.1A12 12 0 0 1 12 5c6.5 0 10 7 10 7a16 16 0 0 1-3.1 4.1"
+                                    />
+
+                                    <path
+                                        d="M6.1 6.1A17 17 0 0 0 2 12s3.5 7 10 7a11 11 0 0 0 5.2-1.3"
+                                    />
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="primary-button"
+                        type="submit"
+                    >
                         Entrar
                     </button>
 
@@ -221,7 +334,10 @@
                         >
                     </label>
 
-                    <button class="primary-button" type="submit">
+                    <button
+                        class="primary-button"
+                        type="submit"
+                    >
                         Criar conta
                     </button>
 
@@ -252,6 +368,71 @@
 
     <script src="/client.js?v=1"></script>
     <script src="/auth-ui.js?v=1"></script>
+
+    <script>
+        (() => {
+            const password = document.getElementById(
+                "loginPassword"
+            );
+
+            const toggle = document.getElementById(
+                "toggleLoginPassword"
+            );
+
+            const visibleIcon = document.getElementById(
+                "passwordVisibleIcon"
+            );
+
+            const hiddenIcon = document.getElementById(
+                "passwordHiddenIcon"
+            );
+
+            function setPasswordVisibility(visible) {
+                password.type = visible
+                    ? "text"
+                    : "password";
+
+                const label = visible
+                    ? "Ocultar senha"
+                    : "Mostrar senha";
+
+                toggle.setAttribute("aria-label", label);
+                toggle.title = label;
+
+                visibleIcon.toggleAttribute(
+                    "hidden",
+                    visible
+                );
+
+                hiddenIcon.toggleAttribute(
+                    "hidden",
+                    !visible
+                );
+            }
+
+            toggle.addEventListener("click", () => {
+                const isHidden = password.type === "password";
+
+                setPasswordVisibility(isHidden);
+            });
+
+            document
+                .getElementById("loginForm")
+                .addEventListener("submit", () => {
+                    setPasswordVisibility(false);
+                });
+
+            document
+                .getElementById("showRegister")
+                .addEventListener("click", () => {
+                    setPasswordVisibility(false);
+                });
+
+            window.addEventListener("pagehide", () => {
+                setPasswordVisibility(false);
+            });
+        })();
+    </script>
 
 </body>
 </html>
