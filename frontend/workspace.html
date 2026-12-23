@@ -1,56 +1,34 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#17191a">
 
     <title>Prumo | Espaço financeiro</title>
 
-    <link
-        rel="icon"
-        type="image/svg+xml"
-        href="/favicon.svg?v=1"
-    >
+    <link rel="icon" href="/favicon.svg.png" type="image/png">
 
-    <link
-        rel="stylesheet"
-        href="/workspace.css?v=2"
-    >
-
-    <link
-        rel="stylesheet"
-        href="/financial-ui.css?v=2"
-    >
-
-    <link
-        rel="stylesheet"
-        href="/dashboard-ui.css?v=1"
-    >
-
-    <link
-        rel="stylesheet"
-        href="/cash-forecast.css?v=1"
-    >
+    <link rel="stylesheet" href="/workspace.css?v=2">
+    <link rel="stylesheet" href="/financial-ui.css?v=2">
+    <link rel="stylesheet" href="/dashboard-ui.css?v=1">
+    <link rel="stylesheet" href="/cash-forecast.css?v=1">
+    <link rel="stylesheet" href="/overview-ui.css?v=1">
+    <link rel="stylesheet" href="/planning-ui.css?v=1">
+    <link rel="stylesheet" href="/areas-ui.css?v=1">
+    <link rel="stylesheet" href="/advisor-ui.css?v=1">
 
     <style>
-        .sidebar .sidebar-brand {
-            width: 46px;
-            height: 46px;
-            background: transparent;
-            border-radius: 10px;
-            flex-shrink: 0;
-        }
-
+        .sidebar .sidebar-brand,
         .sidebar .sidebar-brand svg {
             width: 46px;
             height: 46px;
+        }
+
+        .sidebar .sidebar-brand {
+            background: transparent;
+            border-radius: 10px;
+            flex-shrink: 0;
         }
 
         .sidebar .side-item.active,
@@ -104,48 +82,33 @@
 </head>
 
 <body>
-
     <div id="bootMessage" class="boot-message">
         Verificando sua sessão...
     </div>
 
-    <div
-        id="workspaceShell"
-        class="workspace-shell"
-        hidden
-    >
-
+    <div id="workspaceShell" class="workspace-shell" hidden>
         <aside class="sidebar">
-
             <a
                 class="sidebar-brand"
                 href="#/visao-geral"
                 aria-label="Prumo — Visão geral"
             >
-                <svg
-                    viewBox="0 0 100 100"
-                    aria-hidden="true"
-                >
+                <svg viewBox="0 0 100 100" aria-hidden="true">
                     <circle
-                        cx="50"
-                        cy="19"
-                        r="5"
+                        cx="50" cy="19" r="5"
                         fill="none"
                         stroke="#ffffff"
                         stroke-width="3"
                     />
-
                     <path
                         d="M50 24 V46"
                         stroke="#ffffff"
                         stroke-width="3"
                     />
-
                     <path
                         d="M40 46 H60 V58 L50 82 L40 58 Z"
                         fill="#ffffff"
                     />
-
                     <path
                         d="M33 89 H67"
                         stroke="#ffffff"
@@ -167,10 +130,7 @@
                 type="button"
                 aria-label="Sair da conta"
             >
-                <span
-                    class="side-icon"
-                    aria-hidden="true"
-                >
+                <span class="side-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24">
                         <path d="M10 17v3H4V4h6v3"/>
                         <path d="M9 12h12"/>
@@ -178,42 +138,27 @@
                     </svg>
                 </span>
 
-                <span class="side-tooltip">
-                    Sair da conta
-                </span>
+                <span class="side-tooltip">Sair da conta</span>
             </button>
-
         </aside>
 
         <div class="workspace-body">
-
             <header class="workspace-header">
-
                 <div class="header-title">
-                    <h1 id="pageTitle">
-                        Visão geral
-                    </h1>
-
-                    <p id="pageSubtitle">
-                        Seu espaço financeiro
-                    </p>
+                    <h1 id="pageTitle">Visão geral</h1>
+                    <p id="pageSubtitle">Seu espaço financeiro</p>
                 </div>
 
                 <div class="header-controls">
-
                     <label class="header-field">
                         <span>Empresa</span>
-
                         <select id="companySelect">
-                            <option value="">
-                                Selecionar empresa
-                            </option>
+                            <option value="">Selecionar empresa</option>
                         </select>
                     </label>
 
                     <label class="header-field">
                         <span>Período</span>
-
                         <input
                             id="monthSelect"
                             type="month"
@@ -229,12 +174,8 @@
                         href="/cadastro.html"
                         title="Editar perfil"
                         aria-label="Editar perfil"
-                    >
-                        P
-                    </a>
-
+                    >P</a>
                 </div>
-
             </header>
 
             <div
@@ -242,7 +183,6 @@
                 class="financial-toolbar"
                 hidden
             >
-
                 <button
                     id="newFinancialRecord"
                     class="primary-button"
@@ -264,7 +204,6 @@
                     role="status"
                     aria-live="polite"
                 ></p>
-
             </div>
 
             <main
@@ -276,9 +215,7 @@
             <footer class="workspace-footer">
                 Prumo · Ambiente demonstrativo
             </footer>
-
         </div>
-
     </div>
 
     <dialog
@@ -286,12 +223,8 @@
         class="financial-dialog"
         aria-labelledby="financialDialogTitle"
     >
-
         <div class="dialog-heading">
-
-            <h2 id="financialDialogTitle">
-                Gestão financeira
-            </h2>
+            <h2 id="financialDialogTitle">Gestão financeira</h2>
 
             <button
                 id="closeFinancialDialog"
@@ -300,56 +233,31 @@
             >
                 Fechar
             </button>
-
         </div>
 
-        <div
-            id="financialList"
-            hidden
-        ></div>
+        <div id="financialList" hidden></div>
 
-        <form
-            id="financialForm"
-            class="stack-form"
-            hidden
-        >
-
+        <form id="financialForm" class="stack-form" hidden>
             <label id="entryKindField">
                 Tipo
-
                 <select name="kind">
-                    <option value="income">
-                        Receita
-                    </option>
-
-                    <option value="expense">
-                        Despesa
-                    </option>
+                    <option value="income">Receita</option>
+                    <option value="expense">Despesa</option>
                 </select>
             </label>
 
             <label id="entryDescriptionField">
                 Descrição
-
-                <input
-                    name="description"
-                    maxlength="180"
-                >
-            </label:
+                <input name="description" maxlength="180">
+            </label>
 
             <label>
                 Categoria
-
-                <input
-                    name="category"
-                    maxlength="80"
-                    required
-                >
+                <input name="category" maxlength="80" required>
             </label>
 
             <label>
                 Valor
-
                 <input
                     name="amount"
                     type="number"
@@ -362,40 +270,21 @@
 
             <label id="entryDateField">
                 Data do lançamento
-
-                <input
-                    name="entry_date"
-                    type="date"
-                >
+                <input name="entry_date" type="date">
             </label>
 
-            <label
-                id="entryPaidField"
-                class="checkbox-label"
-            >
-                <input
-                    name="paid"
-                    type="checkbox"
-                >
-
+            <label id="entryPaidField" class="checkbox-label">
+                <input name="paid" type="checkbox">
                 <span>Pago ou recebido</span>
             </label>
 
             <label id="budgetMonthField">
                 Mês do orçamento
-
-                <input
-                    name="month"
-                    type="month"
-                >
+                <input name="month" type="month">
             </label>
 
             <div class="inline-actions">
-
-                <button
-                    class="primary-button"
-                    type="submit"
-                >
+                <button class="primary-button" type="submit">
                     Salvar
                 </button>
 
@@ -406,9 +295,7 @@
                 >
                     Voltar à lista
                 </button>
-
             </div>
-
         </form>
 
         <p
@@ -417,21 +304,17 @@
             role="status"
             aria-live="polite"
         ></p>
-
     </dialog>
 
     <script src="/client.js?v=1"></script>
-
     <script src="/workspace.js?v=1"></script>
-
     <script src="/workspace-profile.js?v=2"></script>
-
     <script src="/financial-ui.js?v=2"></script>
-
     <script src="/dashboard-ui.js?v=1"></script>
-
     <script src="/cash-forecast.js?v=1"></script>
-
+    <script src="/overview-ui.js?v=1"></script>
+    <script src="/planning-ui.js?v=1"></script>
+    <script src="/areas-ui.js?v=1"></script>
+    <script src="/advisor-ui.js?v=1"></script>
 </body>
-
 </html>

@@ -20,6 +20,7 @@ from app.api.goal_routes import router as goal_router
 from app.api.mei_routes import router as mei_router
 from app.api.onboarding_routes import router as onboarding_router
 from app.api.profile_routes import router as profile_router
+from app.api.report_routes import router as report_router
 from app.core.security import get_secret_key
 from app.db.base import Base
 from app.db.migrations import add_password_hash_column
@@ -56,6 +57,7 @@ app.include_router(advisor_router)
 app.include_router(onboarding_router)
 app.include_router(financial_management_router)
 app.include_router(cash_forecast_router)
+app.include_router(report_router)
 
 
 @app.get("/health", tags=["Sistema"])

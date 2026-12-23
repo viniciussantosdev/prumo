@@ -1,0 +1,307 @@
+.plan-ui {
+    --plan-bg: #202426;
+    --plan-border: #343b3e;
+    --plan-muted: #a4adb3;
+
+    display: grid;
+    gap: 20px;
+    color: #eef1f3;
+}
+
+.plan-blue {
+    --plan-accent: #69aaff;
+    --plan-tint: #257de025;
+}
+
+.plan-green {
+    --plan-accent: #35d4af;
+    --plan-tint: #00b89425;
+}
+
+.plan-purple {
+    --plan-accent: #b9a3ff;
+    --plan-tint: #a78bfa25;
+}
+
+.plan-orange {
+    --plan-accent: #ff9864;
+    --plan-tint: #f4773525;
+}
+
+.plan-yellow {
+    --plan-accent: #ffc04b;
+    --plan-tint: #f4ab3525;
+}
+
+.plan-red {
+    --plan-accent: #ff8585;
+    --plan-tint: #e24c4c25;
+}
+
+.plan-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 24px;
+    border: 1px solid #3b4260;
+    border-radius: 16px;
+    background:
+        radial-gradient(
+            ellipse at top right,
+            #a78bfa24,
+            transparent 55%
+        ),
+        #22252c;
+}
+
+.plan-eyebrow {
+    display: block;
+    color: #b9a3ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.plan-banner h2 {
+    margin: 7px 0;
+    font-size: clamp(24px, 3vw, 34px);
+}
+
+.plan-banner p,
+.plan-panel-heading p {
+    margin: 5px 0 0;
+    color: var(--plan-muted);
+    line-height: 1.5;
+}
+
+.plan-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.plan-metrics-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.plan-metric,
+.plan-panel {
+    min-width: 0;
+    background: var(--plan-bg);
+    border: 1px solid var(--plan-border);
+    border-radius: 15px;
+}
+
+.plan-metric {
+    display: grid;
+    gap: 10px;
+    padding: 18px;
+    border-top: 3px solid var(--plan-accent);
+}
+
+.plan-label {
+    font-size: 14px;
+    color: var(--plan-muted);
+}
+
+.plan-metric strong {
+    font-size: clamp(18px, 2vw, 27px);
+    overflow-wrap: anywhere;
+}
+
+.plan-metric small {
+    color: var(--plan-accent);
+    font-size: 12px;
+}
+
+.plan-panel {
+    padding: 20px;
+}
+
+.plan-panel h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.plan-panel .plan-eyebrow {
+    margin-bottom: 8px;
+}
+
+.plan-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.plan-badge {
+    display: inline-flex;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: var(--plan-tint);
+    color: var(--plan-accent);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.plan-percent {
+    color: var(--plan-accent);
+    font-size: clamp(22px, 3vw, 32px);
+}
+
+.plan-track {
+    height: 12px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #343b3e;
+    margin: 16px 0;
+}
+
+.plan-track span {
+    display: block;
+    height: 100%;
+    background: var(--plan-accent);
+    border-radius: inherit;
+    transition: width 0.25s ease;
+}
+
+.plan-details {
+    display: grid;
+    gap: 0;
+    margin-top: 14px;
+}
+
+.plan-details > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--plan-border);
+}
+
+.plan-details span,
+.plan-goal-values span,
+.plan-progress-label span {
+    color: var(--plan-muted);
+    font-size: 13px;
+}
+
+.plan-details strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.plan-note {
+    margin: 14px 0 0;
+    color: var(--plan-muted);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.plan-warning {
+    padding: 12px;
+    background: #e24c4c1c;
+    color: #ff9999;
+    border-radius: 9px;
+}
+
+.plan-goal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.plan-goal {
+    border-top: 3px solid #a78bfa;
+}
+
+.plan-goal-values {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.plan-goal-values > div {
+    display: grid;
+    gap: 6px;
+    padding: 12px;
+    background: #191d1f;
+    border-radius: 10px;
+}
+
+.plan-goal-values strong {
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.plan-progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.plan-goal .plan-track {
+    margin: 8px 0;
+}
+
+.plan-text-green {
+    color: #35d4af;
+}
+
+.plan-text-blue {
+    color: #83baff;
+}
+
+.plan-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.plan-form button {
+    justify-self: start;
+}
+
+.plan-form .form-message {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 1050px) {
+    .plan-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .plan-goal-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .plan-banner,
+    .plan-panel {
+        padding: 16px;
+    }
+
+    .plan-metrics,
+    .plan-metrics-two,
+    .plan-form,
+    .plan-goal-values {
+        grid-template-columns: 1fr;
+    }
+
+    .plan-details > div {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .plan-track span {
+        transition: none;
+    }
+}
