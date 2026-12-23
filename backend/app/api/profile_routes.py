@@ -2,11 +2,11 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.api.connection_routes import router as connections_router
 from app.api.dependencies import get_current_user, require_role
 from app.db.session import get_db
 from app.models import AdvisorAssignment, Company, User
 from app.schemas import (
-    AdvisorAssignmentCreate,
     AdvisorAssignmentRead,
     AdvisorAssignmentStatusUpdate,
     CompanyCreate,
@@ -15,13 +15,16 @@ from app.schemas import (
     UserRead,
 )
 from app.services.profile_service import (
-    create_assignment,
     create_company,
     create_user,
     update_assignment_status,
 )
 
-router = APIRouter(prefix="/profiles", tags=["Perfis e empresas"])
+
+router = APIRouter(
+    prefix="/profiles",
+    tags=["Perfis e empresas"],
+)
 
 
 @router.post("/users", response_model=UserRead, status_code=201)
@@ -32,14 +35,14 @@ def add_user(
 ):
     if data.role != "cliente":
         raise HTTPException(
-            status_code=403,
-            detail="Consultores podem cadastrar clientes, não outros consultores.",
+            403,
+            "Consultores podem cadastrar clientes.",
         )
 
     try:
         return create_user(db, data)
     except ValueError as error:
-        raise HTTPException(status_code=409, detail=str(error)) from error
+        raise HTTPException(409, str(error)) from error
 
 
 @router.get("/users", response_model=list[UserRead])
@@ -64,10 +67,15 @@ def list_users(
         .distinct()
         .order_by(User.id)
     )
+
     return db.scalars(query).all()
 
 
-@router.post("/companies", response_model=CompanyRead, status_code=201)
+@router.post(
+    "/companies",
+    response_model=CompanyRead,
+    status_code=201,
+)
 def add_company(
     data: CompanyCreate,
     current_user: User = Depends(require_role("cliente")),
@@ -75,16 +83,16 @@ def add_company(
 ):
     if data.owner_id != current_user.id:
         raise HTTPException(
-            status_code=403,
-            detail="Você só pode cadastrar uma empresa para o seu próprio perfil.",
+            403,
+            "Você só pode cadastrar sua própria empresa.",
         )
 
     try:
         return create_company(db, data)
     except LookupError as error:
-        raise HTTPException(status_code=404, detail=str(error)) from error
+        raise HTTPException(404, str(error)) from error
     except ValueError as error:
-        raise HTTPException(status_code=400, detail=str(error)) from error
+        raise HTTPException(400, str(error)) from error
 
 
 @router.get("/companies", response_model=list[CompanyRead])
@@ -93,8 +101,11 @@ def list_companies(
     db: Session = Depends(get_db),
 ):
     if current_user.role == "cliente":
-        query = select(Company).where(Company.owner_id == current_user.id)
-    else:
+        query = select(Company).where(
+            Company.owner_id == current_user.id
+        )
+
+    elif current_user.role == "consultor":
         query = (
             select(Company)
             .join(
@@ -107,37 +118,26 @@ def list_companies(
             )
         )
 
+    else:
+        raise HTTPException(403, "Perfil sem acesso.")
+
     return db.scalars(query.order_by(Company.id)).all()
 
 
-@router.post(
-    "/assignments",
-    response_model=AdvisorAssignmentRead,
-    status_code=201,
-)
-def add_assignment(
-    data: AdvisorAssignmentCreate,
-    current_user: User = Depends(require_role("cliente")),
-    db: Session = Depends(get_db),
+@router.post("/assignments")
+def legacy_create_assignment(
+    current_user: User = Depends(get_current_user),
 ):
-    company = db.get(Company, data.company_id)
-    if company is None:
-        raise HTTPException(status_code=404, detail="A empresa não foi encontrada.")
-    if company.owner_id != current_user.id:
-        raise HTTPException(
-            status_code=403,
-            detail="Você só pode vincular consultores à sua própria empresa.",
-        )
-
-    try:
-        return create_assignment(db, data)
-    except LookupError as error:
-        raise HTTPException(status_code=404, detail=str(error)) from error
-    except ValueError as error:
-        raise HTTPException(status_code=400, detail=str(error)) from error
+    raise HTTPException(
+        409,
+        "Crie uma solicitação pela área Conexões.",
+    )
 
 
-@router.get("/assignments", response_model=list[AdvisorAssignmentRead])
+@router.get(
+    "/assignments",
+    response_model=list[AdvisorAssignmentRead],
+)
 def list_assignments(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
@@ -146,7 +146,8 @@ def list_assignments(
         query = select(AdvisorAssignment).where(
             AdvisorAssignment.advisor_id == current_user.id
         )
-    else:
+
+    elif current_user.role == "cliente":
         query = (
             select(AdvisorAssignment)
             .join(
@@ -156,7 +157,12 @@ def list_assignments(
             .where(Company.owner_id == current_user.id)
         )
 
-    return db.scalars(query.order_by(AdvisorAssignment.id)).all()
+    else:
+        raise HTTPException(403, "Perfil sem acesso.")
+
+    return db.scalars(
+        query.order_by(AdvisorAssignment.id)
+    ).all()
 
 
 @router.patch(
@@ -170,27 +176,37 @@ def change_assignment_status(
     db: Session = Depends(get_db),
 ):
     assignment = db.get(AdvisorAssignment, assignment_id)
+
     if assignment is None:
-        raise HTTPException(status_code=404, detail="O vínculo não foi encontrado.")
+        raise HTTPException(404, "Vínculo não encontrado.")
 
     company = db.get(Company, assignment.company_id)
-    can_manage_as_client = (
+
+    is_owner = (
         current_user.role == "cliente"
         and company is not None
         and company.owner_id == current_user.id
     )
-    can_manage_as_advisor = (
+
+    is_advisor = (
         current_user.role == "consultor"
         and assignment.advisor_id == current_user.id
     )
 
-    if not (can_manage_as_client or can_manage_as_advisor):
+    if not (is_owner or is_advisor):
+        raise HTTPException(404, "Vínculo não encontrado.")
+
+    if data.status != "encerrado":
         raise HTTPException(
-            status_code=403,
-            detail="Você não tem permissão para alterar este vínculo.",
+            409,
+            "A ativação exige aprovação pela área Conexões.",
         )
 
-    try:
-        return update_assignment_status(db, assignment_id, data)
-    except LookupError as error:
-        raise HTTPException(status_code=404, detail=str(error)) from error
+    assignment.status = "encerrado"
+    db.commit()
+    db.refresh(assignment)
+
+    return assignment
+
+
+router.include_router(connections_router)

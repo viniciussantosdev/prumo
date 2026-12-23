@@ -4,11 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#17191a">
-
     <title>Prumo | Espaço financeiro</title>
 
     <link rel="icon" href="/favicon.svg.png" type="image/png">
-
     <link rel="stylesheet" href="/workspace.css?v=2">
     <link rel="stylesheet" href="/financial-ui.css?v=2">
     <link rel="stylesheet" href="/dashboard-ui.css?v=1">
@@ -17,6 +15,8 @@
     <link rel="stylesheet" href="/planning-ui.css?v=1">
     <link rel="stylesheet" href="/areas-ui.css?v=1">
     <link rel="stylesheet" href="/advisor-ui.css?v=1">
+    <link rel="stylesheet" href="/connections-ui.css?v=1">
+    <link rel="stylesheet" href="/header-chat.css?v=1">
 
     <style>
         .sidebar .sidebar-brand,
@@ -36,12 +36,12 @@
         .sidebar .side-item[aria-current="page"] {
             background: #368cf0;
             border-color: #69aaff;
-            color: #ffffff;
+            color: #fff;
             box-shadow: 0 0 14px #257de033;
         }
 
         .sidebar .side-item.active .side-icon {
-            color: #ffffff;
+            color: #fff;
         }
 
         .workspace-header .user-badge {
@@ -58,7 +58,6 @@
 
         .workspace-header .user-badge:hover {
             border-color: #80bbff;
-            box-shadow: 0 0 10px #257de055;
         }
 
         .user-badge img {
@@ -88,48 +87,24 @@
 
     <div id="workspaceShell" class="workspace-shell" hidden>
         <aside class="sidebar">
-            <a
-                class="sidebar-brand"
-                href="#/visao-geral"
-                aria-label="Prumo — Visão geral"
-            >
+            <a class="sidebar-brand" href="#/visao-geral"
+               aria-label="Prumo — Visão geral">
                 <svg viewBox="0 0 100 100" aria-hidden="true">
-                    <circle
-                        cx="50" cy="19" r="5"
-                        fill="none"
-                        stroke="#ffffff"
-                        stroke-width="3"
-                    />
-                    <path
-                        d="M50 24 V46"
-                        stroke="#ffffff"
-                        stroke-width="3"
-                    />
-                    <path
-                        d="M40 46 H60 V58 L50 82 L40 58 Z"
-                        fill="#ffffff"
-                    />
-                    <path
-                        d="M33 89 H67"
-                        stroke="#ffffff"
-                        stroke-width="3"
-                        stroke-linecap="round"
-                    />
+                    <circle cx="50" cy="19" r="5" fill="none"
+                            stroke="#fff" stroke-width="3"/>
+                    <path d="M50 24 V46" stroke="#fff" stroke-width="3"/>
+                    <path d="M40 46 H60 V58 L50 82 L40 58 Z"
+                          fill="#fff"/>
+                    <path d="M33 89 H67" stroke="#fff"
+                          stroke-width="3" stroke-linecap="round"/>
                 </svg>
             </a>
 
-            <nav
-                id="sideNavigation"
-                class="side-navigation"
-                aria-label="Navegação principal"
-            ></nav>
+            <nav id="sideNavigation" class="side-navigation"
+                 aria-label="Navegação principal"></nav>
 
-            <button
-                id="logoutButton"
-                class="side-item sidebar-logout"
-                type="button"
-                aria-label="Sair da conta"
-            >
+            <button id="logoutButton" class="side-item sidebar-logout"
+                    type="button" aria-label="Sair da conta">
                 <span class="side-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24">
                         <path d="M10 17v3H4V4h6v3"/>
@@ -137,7 +112,6 @@
                         <path d="m17 8 4 4-4 4"/>
                     </svg>
                 </span>
-
                 <span class="side-tooltip">Sair da conta</span>
             </button>
         </aside>
@@ -159,58 +133,26 @@
 
                     <label class="header-field">
                         <span>Período</span>
-                        <input
-                            id="monthSelect"
-                            type="month"
-                            min="2000-01"
-                            max="2100-12"
-                            required
-                        >
+                        <input id="monthSelect" type="month"
+                               min="2000-01" max="2100-12" required>
                     </label>
 
-                    <a
-                        id="userBadge"
-                        class="user-badge"
-                        href="/cadastro.html"
-                        title="Editar perfil"
-                        aria-label="Editar perfil"
-                    >P</a>
+                    <a id="userBadge" class="user-badge"
+                       href="/cadastro.html" title="Editar perfil"
+                       aria-label="Editar perfil">P</a>
                 </div>
             </header>
 
-            <div
-                id="financialToolbar"
-                class="financial-toolbar"
-                hidden
-            >
-                <button
-                    id="newFinancialRecord"
-                    class="primary-button"
-                    type="button"
-                >
-                    Novo registro
-                </button>
-
-                <button
-                    id="manageFinancialRecords"
-                    class="secondary-button"
-                    type="button"
-                >
-                    Gerenciar registros
-                </button>
-
-                <p
-                    id="financialFeedback"
-                    role="status"
-                    aria-live="polite"
-                ></p>
+            <div id="financialToolbar" class="financial-toolbar" hidden>
+                <button id="newFinancialRecord" class="primary-button"
+                        type="button">Novo registro</button>
+                <button id="manageFinancialRecords" class="secondary-button"
+                        type="button">Gerenciar registros</button>
+                <p id="financialFeedback" role="status"
+                   aria-live="polite"></p>
             </div>
 
-            <main
-                id="pageContent"
-                class="page-content"
-                tabindex="-1"
-            ></main>
+            <main id="pageContent" class="page-content" tabindex="-1"></main>
 
             <footer class="workspace-footer">
                 Prumo · Ambiente demonstrativo
@@ -218,21 +160,12 @@
         </div>
     </div>
 
-    <dialog
-        id="financialDialog"
-        class="financial-dialog"
-        aria-labelledby="financialDialogTitle"
-    >
+    <dialog id="financialDialog" class="financial-dialog"
+            aria-labelledby="financialDialogTitle">
         <div class="dialog-heading">
             <h2 id="financialDialogTitle">Gestão financeira</h2>
-
-            <button
-                id="closeFinancialDialog"
-                class="secondary-button"
-                type="button"
-            >
-                Fechar
-            </button>
+            <button id="closeFinancialDialog" class="secondary-button"
+                    type="button">Fechar</button>
         </div>
 
         <div id="financialList" hidden></div>
@@ -258,14 +191,8 @@
 
             <label>
                 Valor
-                <input
-                    name="amount"
-                    type="number"
-                    min="0.01"
-                    max="9999999999.99"
-                    step="0.01"
-                    required
-                >
+                <input name="amount" type="number" min="0.01"
+                       max="9999999999.99" step="0.01" required>
             </label>
 
             <label id="entryDateField">
@@ -287,26 +214,16 @@
                 <button class="primary-button" type="submit">
                     Salvar
                 </button>
-
-                <button
-                    id="backToFinancialList"
-                    class="secondary-button"
-                    type="button"
-                >
-                    Voltar à lista
-                </button>
+                <button id="backToFinancialList" class="secondary-button"
+                        type="button">Voltar à lista</button>
             </div>
         </form>
 
-        <p
-            id="financialMessage"
-            class="form-message"
-            role="status"
-            aria-live="polite"
-        ></p>
+        <p id="financialMessage" class="form-message"
+           role="status" aria-live="polite"></p>
     </dialog>
 
-    <script src="/client.js?v=1"></script>
+    <script src="/client.js?v=3"></script>
     <script src="/workspace.js?v=1"></script>
     <script src="/workspace-profile.js?v=2"></script>
     <script src="/financial-ui.js?v=2"></script>
@@ -316,5 +233,7 @@
     <script src="/planning-ui.js?v=1"></script>
     <script src="/areas-ui.js?v=1"></script>
     <script src="/advisor-ui.js?v=1"></script>
+    <script src="/connections-ui.js?v=1"></script>
+    <script src="/header-chat.js?v=1"></script>
 </body>
 </html>
