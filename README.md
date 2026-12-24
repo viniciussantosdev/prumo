@@ -16,11 +16,11 @@ Substitua os marcadores abaixo pelas URLs das imagens que você adicionar.
 
 ### Visão geral
 
-![Visão geral financeira do Prumo](COLE_A_URL_DA_VISAO_GERAL_AQUI)
+![Visão geral financeira do Prumo](prumo/docs/image/visao-geral.png)
 
 ### Conexões e conversas
 
-![Área de conexões e conversas](COLE_A_URL_DAS_CONEXOES_AQUI)
+![Área de conexões e conversas](prumo/docs/image/conexcao-conversa.png)
 
 ## Funcionalidades
 
