@@ -12,7 +12,7 @@ Substitua os marcadores abaixo pelas URLs das imagens que você adicionar.
 
 ### Landing page
 
-![Landing page do Prumo](landing-page)
+![Landing page do Prumo](docs/image/landing-page.png)
 
 ### Visão geral
 
