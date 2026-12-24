@@ -1,13 +1,19 @@
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.api.dependencies import get_current_user
 from app.db.session import get_db
-from app.models import User
+from app.models import Company, User
+from app.models.onboarding import (
+    AdvisorProfile,
+    CompanyDetails,
+    CompanyPhoto,
+)
 from app.services import connection_service as service
+from app.services.onboarding_service import photo_to_data_url
 
 
 router = APIRouter(
@@ -46,8 +52,76 @@ def search(
     db: Session = Depends(get_db),
 ):
     return run_service(
-        service.search_directory, db, user, q
+        service.search_directory,
+        db,
+        user,
+        q,
     )
+
+
+@router.get("/directory/{profile_role}/{profile_id}")
+def read_public_profile(
+    profile_role: Literal["empresa", "consultor"],
+    profile_id: int,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    if profile_role == "empresa":
+        if user.role != "consultor":
+            raise HTTPException(
+                status_code=404,
+                detail="Perfil não encontrado.",
+            )
+
+        company = db.get(Company, profile_id)
+
+        if company is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Empresa não encontrada.",
+            )
+
+        details = db.get(CompanyDetails, company.id)
+        photo = db.get(CompanyPhoto, company.id)
+
+        return {
+            "profile_role": "empresa",
+            "id": company.id,
+            "name": company.name,
+            "legal_name": details.legal_name if details else None,
+            "cnpj": details.cnpj if details else None,
+            "tax_profile": company.tax_profile,
+            "photo_data_url": photo_to_data_url(
+                photo.photo if photo else None
+            ),
+        }
+
+    if user.role != "cliente":
+        raise HTTPException(
+            status_code=404,
+            detail="Perfil não encontrado.",
+        )
+
+    advisor = db.get(User, profile_id)
+
+    if advisor is None or advisor.role != "consultor":
+        raise HTTPException(
+            status_code=404,
+            detail="Consultor não encontrado.",
+        )
+
+    profile = db.get(AdvisorProfile, advisor.id)
+
+    return {
+        "profile_role": "consultor",
+        "id": advisor.id,
+        "name": advisor.name,
+        "crc": profile.crc if profile else None,
+        "bio": profile.bio if profile else None,
+        "photo_data_url": photo_to_data_url(
+            profile.photo if profile else None
+        ),
+    }
 
 
 @router.get("")
@@ -56,7 +130,9 @@ def list_connections(
     db: Session = Depends(get_db),
 ):
     return run_service(
-        service.list_connections, db, user
+        service.list_connections,
+        db,
+        user,
     )
 
 

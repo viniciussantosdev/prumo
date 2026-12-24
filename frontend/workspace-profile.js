@@ -141,5 +141,20 @@
         });
     }
 
+    function loadPublicProfileInterface() {
+        const script = document.createElement("script");
+
+        script.src = "/public-profile-ui.js?v=1";
+        script.async = true;
+
+        document.body.append(script);
+    }
+
     startWhenWorkspaceIsReady();
+
+    window.addEventListener(
+        "load",
+        loadPublicProfileInterface,
+        { once: true }
+    );
 })();

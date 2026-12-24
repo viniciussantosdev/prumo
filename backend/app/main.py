@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app import models
@@ -58,6 +59,16 @@ app.include_router(onboarding_router)
 app.include_router(financial_management_router)
 app.include_router(cash_forecast_router)
 app.include_router(report_router)
+
+
+@app.get("/", include_in_schema=False)
+def landing_page():
+    return FileResponse(FRONTEND_DIR / "landing.html")
+
+
+@app.get("/login", include_in_schema=False)
+def login_page():
+    return FileResponse(FRONTEND_DIR / "index.html")
 
 
 @app.get("/health", tags=["Sistema"])

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17191a">
+    <meta name="description"
+          content="Conheça o Prumo, um espaço demonstrativo para organizar as finanças da sua empresa.">
+
+    <title>Prumo | Organização financeira para pequenos negócios</title>
+    <link rel="icon" href="/favicon.svg.png" type="image/png">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            color-scheme: dark;
+            --background: #17191a;
+            --panel: #202426;
+            --border: #343d42;
+            --text: #f2f5f7;
+            --muted: #a8b4bd;
+            --blue: #257de0;
+            --green: #00b894;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: var(--text);
+            background: var(--background);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        .topbar {
+            border-bottom: 1px solid #ffffff12;
+            background: #17191aeF;
+        }
+
+        .topbar-inner {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand svg {
+            width: 36px;
+            height: 44px;
+        }
+
+        .brand strong {
+            display: block;
+            font-size: 23px;
+        }
+
+        .brand small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0 18px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            background: var(--blue);
+            color: white;
+            font-weight: 700;
+        }
+
+        .button:hover {
+            background: #368cf0;
+        }
+
+        .button.secondary {
+            border-color: #ffffff30;
+            background: transparent;
+        }
+
+        .hero {
+            padding: 86px 0 76px;
+            background:
+                radial-gradient(
+                    circle at 78% 38%,
+                    #257de02b,
+                    transparent 32%
+                ),
+                radial-gradient(
+                    circle at 18% 85%,
+                    #00b89417,
+                    transparent 30%
+                );
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            align-items: center;
+            gap: 56px;
+        }
+
+        .eyebrow {
+            color: #62d9bd;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .12em;
+        }
+
+        h1 {
+            max-width: 680px;
+            margin: 16px 0;
+            font-size: clamp(38px, 6vw, 66px);
+            line-height: 1.04;
+            letter-spacing: -.04em;
+        }
+
+        .hero-copy,
+        .section-copy {
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.65;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .demo-note {
+            margin-top: 20px;
+            color: #95a4ae;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .preview {
+            padding: 22px;
+            border: 1px solid #40505b;
+            border-radius: 20px;
+            background: #202426eF;
+            box-shadow: 0 26px 80px #0005;
+        }
+
+        .preview-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .preview-head small {
+            color: var(--muted);
+        }
+
+        .preview-tag {
+            padding: 7px 10px;
+            border-radius: 20px;
+            color: #73dfc3;
+            background: #00b89420;
+            font-size: 11px;
+        }
+
+        .preview-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .metric {
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #191d1f;
+        }
+
+        .metric span {
+            display: block;
+            margin-bottom: 9px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .metric strong {
+            font-size: 18px;
+        }
+
+        .preview-bar {
+            height: 10px;
+            margin-top: 20px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: #343d42;
+        }
+
+        .preview-bar span {
+            display: block;
+            width: 62%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--blue), var(--green));
+        }
+
+        section.content-section {
+            padding: 72px 0;
+        }
+
+        .section-heading {
+            max-width: 650px;
+            margin-bottom: 28px;
+        }
+
+        .section-heading h2 {
+            margin: 10px 0;
+            font-size: clamp(27px, 4vw, 38px);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .feature {
+            min-height: 190px;
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--panel);
+        }
+
+        .feature-icon {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            color: #9ccaff;
+            background: #257de022;
+        }
+
+        .feature h3 {
+            margin: 0 0 9px;
+        }
+
+        .feature p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.55;
+            font-size: 14px;
+        }
+
+        .roles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .role-card {
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--panel);
+        }
+
+        .role-card p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .closing {
+            padding: 42px;
+            border: 1px solid #257de055;
+            border-radius: 20px;
+            background: linear-gradient(120deg, #1b63b825, #00b89412);
+            text-align: center;
+        }
+
+        footer {
+            padding: 26px 0;
+            border-top: 1px solid #ffffff12;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 760px) {
+            .hero-grid,
+            .roles {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links a:not(.button) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="/" aria-label="Prumo, início">
+                <svg viewBox="0 0 100 120" aria-hidden="true">
+                    <circle cx="50" cy="15" r="10" fill="none"
+                            stroke="#00b894" stroke-width="5"/>
+                    <path d="M50 25 V55" stroke="#257de0" stroke-width="5"/>
+                    <path d="M32 52 H68 V71 L50 108 L32 71 Z"
+                          fill="#257de0"/>
+                    <path d="M50 52 H68 V71 L50 108 Z" fill="#1b63b8"/>
+                    <path d="M20 115 H80" stroke="#00b894"
+                          stroke-width="5" stroke-linecap="round"/>
+                </svg>
+                <span>
+                    <strong>Prumo</strong>
+                    <small>Do MEI ao patrimônio</small>
+                </span>
+            </a>
+
+            <nav class="nav-links" aria-label="Navegação">
+                <a href="#recursos">Recursos</a>
+                <a href="#perfis">Para quem</a>
+                <a class="button" href="/login">Entrar</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <span class="eyebrow">ORGANIZAÇÃO FINANCEIRA</span>
+                    <h1>Entenda os números do seu negócio com mais clareza.</h1>
+                    <p class="hero-copy">
+                        Registre receitas e despesas, acompanhe o fluxo de
+                        caixa e organize metas em um espaço simples para
+                        empresas e consultores.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a class="button" href="/login?cadastro=1">
+                            Criar conta
+                        </a>
+                        <a class="button secondary" href="/login">
+                            Já tenho uma conta
+                        </a>
+                    </div>
+
+                    <p class="demo-note">
+                        Ambiente demonstrativo. Indicadores e projeções
+                        são informativos e não substituem orientação
+                        contábil ou financeira profissional.
+                    </p>
+                </div>
+
+                <div class="preview" aria-label="Exemplo de resumo financeiro">
+                    <div class="preview-head">
+                        <div>
+                            <strong>Resumo do período</strong><br>
+                            <small>Exemplo demonstrativo</small>
+                        </div>
+                        <span class="preview-tag">VISÃO GERAL</span>
+                    </div>
+
+                    <div class="preview-metrics">
+                        <div class="metric">
+                            <span>Receitas registradas</span>
+                            <strong>R$ 12.450</strong>
+                        </div>
+                        <div class="metric">
+                            <span>Despesas registradas</span>
+                            <strong>R$ 7.280</strong>
+                        </div>
+                        <div class="metric">
+                            <span>Fluxo de caixa</span>
+                            <strong>R$ 5.170</strong>
+                        </div>
+                        <div class="metric">
+                            <span>Meta mensal</span>
+                            <strong>62%</strong>
+                        </div>
+                    </div>
+
+                    <div class="preview-bar" aria-hidden="true">
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="recursos" class="content-section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">FERRAMENTAS DO PRUMO</span>
+                    <h2>Uma visão mais organizada das finanças</h2>
+                    <p class="section-copy">
+                        Acompanhe informações do negócio em áreas próprias,
+                        com dados reunidos em um só lugar.
+                    </p>
+                </div>
+
+                <div class="feature-grid">
+                    <article class="feature">
+                        <div class="feature-icon" aria-hidden="true">↗</div>
+                        <h3>Fluxo de caixa</h3>
+                        <p>
+                            Visualize entradas e saídas registradas por
+                            período.
+                        </p>
+                    </article>
+
+                    <article class="feature">
+                        <div class="feature-icon" aria-hidden="true">▤</div>
+                        <h3>Orçamentos</h3>
+                        <p>
+                            Compare valores planejados com os lançamentos
+                            realizados.
+                        </p>
+                    </article>
+
+                    <article class="feature">
+                        <div class="feature-icon" aria-hidden="true">◎</div>
+                        <h3>Metas financeiras</h3>
+                        <p>
+                            Organize objetivos e acompanhe estimativas de
+                            contribuição mensal.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="perfis" class="content-section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">DOIS PERFIS</span>
+                    <h2>Empresa e consultor no mesmo espaço</h2>
+                </div>
+
+                <div class="roles">
+                    <article class="role-card">
+                        <h3>Para empresas</h3>
+                        <p>
+                            Organize lançamentos, acompanhe indicadores,
+                            crie metas e converse com seu consultor.
+                        </p>
+                    </article>
+
+                    <article class="role-card">
+                        <h3>Para consultores</h3>
+                        <p>
+                            Encontre empresas, envie solicitações de vínculo
+                            e acompanhe as conversas com seus clientes.
+                        </p>
+                    </article>
+                </div>
+
+                <div class="closing" style="margin-top: 22px">
+                    <h2>Comece pelo seu espaço de demonstração</h2>
+                    <p class="section-copy">
+                        Crie uma conta e conheça as áreas do Prumo.
+                    </p>
+                    <a class="button" href="/login?cadastro=1">
+                        Acessar o Prumo
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            Prumo · Ambiente demonstrativo · Os cálculos não são
+            aconselhamento profissional.
+        </div>
+    </footer>
+</body>
+</html>
