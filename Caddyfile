@@ -1,0 +1,4 @@
+{$PRUMO_DOMAIN} {
+    encode zstd gzip
+    reverse_proxy prumo:8000
+}

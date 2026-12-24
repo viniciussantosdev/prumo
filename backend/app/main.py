@@ -11,7 +11,6 @@ from app.api.budget_routes import router as budget_router
 from app.api.cash_forecast_routes import (
     router as cash_forecast_router,
 )
-from app.api.connection_routes import router as connection_router
 from app.api.dashboard_routes import router as dashboard_router
 from app.api.entry_routes import router as entry_router
 from app.api.financial_management_routes import (
@@ -59,11 +58,6 @@ app.include_router(onboarding_router)
 app.include_router(financial_management_router)
 app.include_router(cash_forecast_router)
 app.include_router(report_router)
-
-app.include_router(
-    connection_router,
-    prefix="/profiles",
-)
 
 
 @app.get("/health", tags=["Sistema"])

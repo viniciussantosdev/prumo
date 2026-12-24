@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: prumo
+    runtime: docker
+    plan: free
+    region: ohio
+    healthCheckPath: /health
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: commit
+    envVars:
+      - key: PRUMO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
