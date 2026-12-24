@@ -8,19 +8,17 @@ O Prumo é um portal demonstrativo para ajudar MEIs e pequenas empresas a organi
 
 ## Capturas de tela
 
-Substitua os marcadores abaixo pelas URLs das imagens que você adicionar.
-
 ### Landing page
 
-![Landing page do Prumo](prumo/docs/image/landing-page.png)
+![Landing page do Prumo](docs/images/landing-page.png)
 
 ### Visão geral
 
-![Visão geral financeira do Prumo](prumo/docs/image/visao-geral.png)
+![Visão geral financeira do Prumo](docs/images/visao-geral.png)
 
 ### Conexões e conversas
 
-![Área de conexões e conversas](prumo/docs/image/conexcao-conversa.png)
+![Área de conexões e conversas](docs/images/conexao-conversa.png)
 
 ## Funcionalidades
 
@@ -62,6 +60,7 @@ prumo/
 │   └── tests/
 ├── frontend/
 ├── docs/
+│   └── images/
 ├── Dockerfile
 ├── compose.yaml
 └── README.md
